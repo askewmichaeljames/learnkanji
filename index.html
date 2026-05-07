@@ -1,294 +1,1806 @@
-<!doctype html>
-<!--[if lt IE 7]> <html class="ie6 oldie"> <![endif]-->
-<!--[if IE 7]>    <html class="ie7 oldie"> <![endif]-->
-<!--[if IE 8]>    <html class="ie8 oldie"> <![endif]-->
-<!--[if gt IE 8]><!-->
-<html class="">
-<!--<![endif]-->
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Learn Kanji</title>
-
-<link href="css/boilerplate.css" rel="stylesheet" type="text/css">
-<link href="css/kanji.css" rel="stylesheet" type="text/css">
-<link href="css/menus.css" rel="stylesheet" type="text/css">
-
-<link href='https://fonts.googleapis.com/css?family=Walter+Turncoat' rel='stylesheet' type='text/css'>
-
-<link rel="shortcut icon" href="images/icon.ico" />
-
-
-<script src="js/jquery-1.11.1.js"></script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<title>Learn Kanji — Hiragana, Katakana, and Kanji Video Lessons</title>
+<meta name="description" content="Free video lessons for hiragana, katakana, and kanji. Stroke order, mnemonics, and quizzes.">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J568SYDWVP"></script>
 <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // GA4
+  gtag('config', 'G-J568SYDWVP', { send_page_view: false });
+  // Legacy UA (sunset but harmless to keep)
+  gtag('config', 'UA-9761286-18', { send_page_view: false });
 
-  ga('create', 'UA-9761286-18', 'auto');
-  ga('send', 'pageview');
-
+  // SPA page view helper — call this on every route change
+  window.trackPageView = function(path, title) {
+    gtag('event', 'page_view', {
+      page_path: path,
+      page_title: title,
+      send_to: 'G-J568SYDWVP'
+    });
+  };
 </script>
-</head>
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="canonical" id="canonical-link" href="https://www.kanjivideos.com/">
+<link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico">
+<style>
+/* RESET & TOKENS — bright/playful/kawaii */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1c1c2e;--ink-mid:#4a4a6a;--ink-muted:#8888aa;
+  --paper:#f8f7ff;--paper-2:#f0effe;--paper-3:#e2e0f8;--white:#ffffff;
+  --coral:#ff6b6b;--coral-bg:#fff0f0;--coral-hover:#ff5252;
+  --lavender:#7c6ff7;--lavender-bg:#f0effe;--lavender-hover:#6559e8;
+  --mint:#00c9a7;--mint-bg:#e6faf7;
+  --charcoal:#333534;--charcoal-2:#2a2c2b;--charcoal-3:#404241;
+  --yellow:#ffd93d;--yellow-bg:#fffbe6;
+  --pink:#ff9ff3;--sky:#48dbfb;--sky-bg:#e8fbff;
+  --accent:var(--coral);--accent-hover:var(--coral-hover);
+  --green:var(--mint);--green-bg:var(--mint-bg);--gold:#f9a825;
+  --r:10px;--rl:18px;--rx:24px;
+  --shadow:0 2px 8px rgba(124,111,247,.1),0 8px 24px rgba(124,111,247,.08);
+  --shadow-card:0 4px 16px rgba(28,28,46,.08);
+  --nav-h:58px;--max:1100px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito','Helvetica Neue',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:16px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+img{display:block;max-width:100%}
+.sans{font-family:'Nunito','Helvetica Neue',Arial,sans-serif}
+h1,h2,h3,h4{font-family:'Nunito',sans-serif;font-weight:800;line-height:1.2}
 
+/* NAV */
+#nav{position:sticky;top:0;z-index:200;background:var(--charcoal);display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:var(--nav-h);border-bottom:1px solid var(--charcoal-3);box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.nav-logo{display:flex;align-items:center;gap:9px;cursor:pointer}
+.nav-logo-img{height:38px;width:auto;display:block}
+.nav-logo-badge{font-size:18px;color:#fff;background:linear-gradient(135deg,var(--lavender),var(--coral));width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0;box-shadow:0 2px 8px rgba(124,111,247,.35)}
+.nav-logo-text{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.nav-links{display:flex;gap:3px}
+.nav-links button{font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);padding:5px 11px;border-radius:20px;transition:all .15s}
+.nav-links button:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-links button.active{background:var(--lavender);color:#fff}
+.nav-yt{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:#fff;background:var(--coral);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:4px;flex-shrink:0;transition:background .15s}
+.nav-yt:hover{background:var(--coral-hover)}
+.nav-yt::before{content:"▶";font-size:8px}
+@media(max-width:680px){.nav-links{display:none}}
+
+/* LAYOUT */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+#app{min-height:calc(100vh - var(--nav-h) - 80px)}
+.view{animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* FOOTER */
+footer{background:var(--charcoal);color:rgba(255,255,255,.55);padding:28px 20px;margin-top:60px}
+.footer-inner{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.footer-logo-img{height:42px;width:auto;display:block}
+.footer-logo-domain{font-size:11px;color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.02em}
+.footer-tagline{font-size:10px;color:rgba(255,255,255,.35);font-weight:500;margin-top:2px;letter-spacing:.02em}
+.pickles-mark{color:rgba(255,255,255,.55);font-weight:600}
+.pickles-link{color:rgba(255,255,255,.55);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);transition:color .15s,border-color .15s}
+.pickles-link:hover{color:#fff;border-bottom-color:rgba(255,255,255,.6)}
+.footer-links{display:flex;gap:16px}
+.footer-links button{font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;color:rgba(255,255,255,.55);transition:color .15s;background:none;border:none;cursor:pointer}
+.footer-links button:hover{color:#fff}
+.footer-copy{font-family:'Nunito',sans-serif;font-size:11px;color:rgba(255,255,255,.35);text-align:center;margin-top:14px;max-width:var(--max);margin-left:auto;margin-right:auto;padding:0 20px}
+
+/* SHARED */
+.badge{display:inline-block;font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:20px}
+.badge-free{background:var(--mint-bg);color:#008a72}
+.badge-n5{background:#fff3e0;color:#d84315}
+.badge-n4{background:var(--sky-bg);color:#0277bd}
+.btn{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;border-radius:var(--rx);padding:10px 20px;transition:all .15s;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--charcoal);color:#fff;border:none}
+.btn-primary:hover{background:var(--charcoal-2)}
+.btn-accent{background:var(--coral);color:#fff;border:none;box-shadow:0 4px 14px rgba(255,107,107,.35)}
+.btn-accent:hover{background:var(--coral-hover);transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,107,107,.4)}
+.btn-ghost{background:var(--white);color:var(--ink);border:2px solid var(--paper-3)}
+.btn-ghost:hover{border-color:var(--lavender);color:var(--lavender);background:var(--lavender-bg)}
+.card{background:var(--white);border:1.5px solid var(--paper-3);border-radius:var(--rl);box-shadow:var(--shadow-card)}
+.breadcrumb{font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;color:var(--ink-muted);padding:12px 0;display:flex;gap:6px;align-items:center}
+.breadcrumb button{color:var(--ink-mid);background:none;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600}
+.breadcrumb button:hover{color:var(--lavender)}
+.progress-bar{height:6px;background:var(--paper-3);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--lavender),var(--coral));border-radius:3px;transition:width .4s ease}
+
+/* TILES */
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.tile{background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rl);padding:12px 6px;text-align:center;cursor:pointer;transition:all .18s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tile:hover{border-color:var(--lavender);transform:translateY(-3px) scale(1.04);box-shadow:var(--shadow)}
+.tile.done{background:var(--mint-bg);border-color:var(--mint)}
+.tile-char{font-size:26px;line-height:1.15;display:block}
+.tile-rom{font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;color:var(--ink-muted)}
+.tile-mean{font-family:'Nunito',sans-serif;font-size:9px;color:var(--ink-muted);margin-top:1px}
+.row-divider{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--lavender);margin:28px 0 10px;display:flex;align-items:center;gap:10px}
+.row-divider::after{content:"";flex:1;height:2px;background:var(--paper-3);border-radius:1px}
+
+/* MNEMONIC */
+.mnemonic{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;background:var(--lavender-bg);border-left:4px solid var(--lavender);border-radius:0 var(--rl) var(--rl) 0;margin-bottom:12px}
+.mnemonic-char{font-size:44px;line-height:1;min-width:52px;text-align:center}
+.mnemonic-rom{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;color:var(--lavender);letter-spacing:.1em;margin-bottom:3px}
+.mnemonic-text{font-size:14px;color:var(--ink-mid);line-height:1.6}
+
+/* STROKE */
+.stroke-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.stroke-item{text-align:center}
+.stroke-char{font-size:50px;width:70px;height:70px;background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rl);display:flex;align-items:center;justify-content:center;transition:all .2s;cursor:default}
+.stroke-char:hover{color:var(--lavender);border-color:var(--lavender);transform:scale(1.05)}
+.stroke-label{font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;color:var(--ink-muted);margin-top:4px}
+
+/* VIDEO */
+.video-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#111;border-radius:var(--rl);overflow:hidden;margin-bottom:28px;box-shadow:var(--shadow-card)}
+.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.video-placeholder{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--charcoal-2),var(--charcoal-3));cursor:pointer}
+.video-bg-char{font-size:90px;opacity:.06;color:#fff;position:absolute}
+.play-btn{width:58px;height:58px;background:var(--coral);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s;position:relative;z-index:1;box-shadow:0 4px 16px rgba(255,107,107,.45)}
+.video-placeholder:hover .play-btn{transform:scale(1.15);background:var(--coral-hover)}
+.video-caption{font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:#888;position:relative;z-index:1}
+
+/* LESSON LAYOUT */
+.lesson-grid{display:grid;grid-template-columns:1fr 320px;gap:28px;padding:28px 0 60px;align-items:start}
+@media(max-width:780px){.lesson-grid{grid-template-columns:1fr}}
+.sidebar{display:flex;flex-direction:column;gap:14px}
+.sidebar-card{background:var(--white);border:1.5px solid var(--paper-3);border-radius:var(--rl);overflow:hidden;box-shadow:var(--shadow-card)}
+.sidebar-card-head{padding:10px 14px;border-bottom:1.5px solid var(--paper-3);font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink-muted)}
+.sidebar-card-body{padding:14px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.info-cell{background:var(--paper-2);border:1.5px solid var(--paper-3);border-radius:var(--rl);padding:12px 14px}
+.info-label{font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;letter-spacing:.09em;color:var(--ink-muted);margin-bottom:2px}
+.info-value{font-size:15px;font-weight:700}
+.info-value.lg{font-size:28px;font-weight:800}
+.examples-table{width:100%;border-collapse:collapse}
+.examples-table td{padding:10px 0;border-bottom:1.5px solid var(--paper-3);vertical-align:top}
+.examples-table tr:last-child td{border-bottom:none}
+.ex-word{font-size:24px;padding-right:14px;white-space:nowrap}
+.ex-read{font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--ink-mid)}
+.ex-meaning{font-family:'Nunito',sans-serif;font-size:12px;color:var(--ink-muted)}
+
+/* QUIZ */
+.quiz-wrap{background:var(--lavender-bg);border:1.5px solid var(--paper-3);border-radius:var(--rl);padding:22px;margin-top:28px}
+.quiz-label{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--lavender);margin-bottom:14px}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.quiz-opt{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rl);padding:10px 16px;transition:all .15s;color:var(--ink)}
+.quiz-opt:hover:not(:disabled){border-color:var(--lavender);background:var(--lavender-bg);color:var(--lavender)}
+.quiz-opt.correct{background:var(--mint-bg)!important;border-color:var(--mint)!important;color:#008a72!important}
+.quiz-opt.wrong{background:#fff0f0!important;border-color:var(--coral)!important;color:var(--coral)!important}
+.quiz-opt:disabled{cursor:default}
+.quiz-prompt{font-size:72px;text-align:center;line-height:1;margin:8px 0 4px}
+.quiz-question-label{font-family:'Nunito',sans-serif;font-size:12px;font-weight:600;color:var(--ink-muted);text-align:center}
+.quiz-feedback{min-height:28px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;text-align:center;margin-top:10px}
+.quiz-progress-row{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.quiz-counter{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:var(--ink-muted);white-space:nowrap}
+
+/* LESSON NAV */
+.lesson-nav{display:flex;gap:10px;margin-top:28px}
+.lesson-nav-btn{flex:1;background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rl);padding:14px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--ink);transition:all .18s;text-align:left;box-shadow:var(--shadow-card)}
+.lesson-nav-btn:hover{border-color:var(--lavender);box-shadow:var(--shadow);transform:translateY(-2px)}
+.lesson-nav-btn.next{justify-content:flex-end;text-align:right}
+.lnb-char{font-size:28px}
+.lnb-label{font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;color:var(--ink-muted)}
+.lnb-title{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700}
+
+/* JUMP LIST */
+.jump-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:var(--r);border:none;background:none;cursor:pointer;color:var(--ink);transition:background .12s;text-align:left;font-family:'Nunito',sans-serif}
+.jump-item:hover{background:var(--lavender-bg)}
+.jump-item.current{background:var(--lavender-bg);color:var(--lavender)}
+.jump-item.current .jump-char{color:var(--lavender)}
+.jump-char{font-size:20px;min-width:28px;text-align:center}
+.jump-sub{font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;color:var(--ink-muted)}
+.mark-done-btn{width:100%;padding:12px;border-radius:var(--rl);border:2px solid var(--mint);background:var(--white);color:#008a72;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;cursor:pointer;transition:all .15s}
+.mark-done-btn:hover{background:var(--mint-bg);transform:translateY(-1px)}
+.mark-done-btn.done{background:var(--mint-bg);border-color:var(--mint);color:#008a72}
+.dl-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:var(--r);border:1.5px solid var(--paper-3);background:var(--white);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--ink-mid);cursor:pointer;transition:all .15s;margin-bottom:6px}
+.dl-row:last-child{margin-bottom:0}
+.dl-row:hover{border-color:var(--lavender);color:var(--lavender);background:var(--lavender-bg)}
+
+/* READING CHIPS */
+.reading-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:20px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700}
+.chip-label{font-size:8px;font-weight:800;letter-spacing:.06em;opacity:.7}
+.chip-on{background:rgba(255,107,107,.18);color:#cc3333;border:1.5px solid rgba(255,107,107,.3)}
+.chip-kun{background:rgba(124,111,247,.15);color:#5544cc;border:1.5px solid rgba(124,111,247,.25)}
+
+/* HOME */
+.hero{background:#fff;overflow:hidden;position:relative;border-bottom:3px solid var(--paper-3)}
+.hero-inner{max-width:var(--max);margin:0 auto;padding:52px 20px 56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero-left{position:relative;z-index:1}
+.hero h1{color:var(--ink);font-size:clamp(28px,4vw,50px);margin-bottom:14px;line-height:1.1}
+.hero h1 .h1-accent{color:var(--lavender)}
+.hero-tag{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--coral);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.hero-tag::before{content:"✦";font-size:10px}
+.hero-sub{font-family:'Nunito',sans-serif;font-size:15px;color:var(--ink-mid);margin-bottom:28px;line-height:1.7;max-width:460px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-right{display:flex;flex-direction:column;gap:10px;position:relative}
+.hero-kana-row{display:flex;gap:8px;justify-content:center}
+.hero-kana-row:nth-child(2){padding-left:36px}
+.hero-kana-row:nth-child(3){padding-left:18px}
+.preview-tile{
+  background:var(--white);border:2.5px solid var(--paper-3);border-radius:16px;
+  padding:10px 8px;text-align:center;width:64px;cursor:pointer;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 2px 8px rgba(124,111,247,.08);
+}
+.preview-tile:nth-child(1){border-color:#ffb3b3;background:#fff5f5}
+.preview-tile:nth-child(2){border-color:#b3c6ff;background:#f5f8ff}
+.preview-tile:nth-child(3){border-color:#b3f0e0;background:#f0fdf9}
+.preview-tile:nth-child(4){border-color:#ffe0a3;background:#fffbf0}
+.preview-tile:nth-child(5){border-color:#e0b3ff;background:#faf5ff}
+.preview-tile:hover{transform:translateY(-5px) rotate(-2deg) scale(1.08);box-shadow:0 8px 24px rgba(124,111,247,.2)}
+.preview-tile-char{font-size:28px;display:block;line-height:1.15;margin-bottom:2px}
+.preview-tile-rom{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;color:var(--ink-muted)}
+.hero-deco{position:absolute;font-size:120px;opacity:.06;color:var(--lavender);right:-20px;top:-30px;line-height:1;pointer-events:none;z-index:0}
+.stats-strip{background:linear-gradient(135deg,var(--lavender-bg),var(--coral-bg));border-top:3px solid var(--paper-3);border-bottom:3px solid var(--paper-3)}
+.stats-inner{max-width:var(--max);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{padding:18px 0;text-align:center;border-right:1.5px solid var(--paper-3)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--lavender),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:var(--ink-muted)}
+.tracks-section{padding:52px 0}
+.section-eyebrow{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--lavender);margin-bottom:8px}
+.section-title{font-size:clamp(22px,3vw,32px);margin-bottom:10px}
+.section-sub{font-family:'Nunito',sans-serif;font-size:14px;color:var(--ink-mid);margin-bottom:32px;line-height:1.6}
+.tracks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.track-card{background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rx);overflow:hidden;cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shadow-card)}
+.track-card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.track-head{padding:24px;display:flex;align-items:center;justify-content:space-between}
+.track-head.hira{background:linear-gradient(135deg,#1a3a2a,#0d4a3a)}
+.track-head.kata{background:linear-gradient(135deg,#1a1a3a,#1a0d4a)}
+.track-head.kan{background:linear-gradient(135deg,#3a1a1a,#4a0d0d)}
+.track-head-char{font-size:54px;color:rgba(255,255,255,.9)}
+.track-head-count{text-align:right;font-family:'Nunito',sans-serif}
+.track-count-num{font-size:28px;font-weight:800;color:rgba(255,255,255,.8);display:block;line-height:1}
+.track-count-lbl{font-size:11px;font-weight:700;color:rgba(255,255,255,.35)}
+.track-body{padding:16px 18px}
+.track-name{font-size:17px;font-weight:800;margin-bottom:5px}
+.track-desc{font-family:'Nunito',sans-serif;font-size:13px;color:var(--ink-mid);line-height:1.5;margin-bottom:10px}
+.steps-section{background:var(--paper-2);border-top:2px solid var(--paper-3);padding:52px 0}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+.step{text-align:center;padding:24px;background:var(--white);border-radius:var(--rx);border:2px solid var(--paper-3);box-shadow:var(--shadow-card)}
+.step-n{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--coral);margin-bottom:12px}
+.step-icon{font-size:40px;margin-bottom:12px;display:block}
+.step h3{font-size:17px;font-weight:800;margin-bottom:7px}
+.step p{font-family:'Nunito',sans-serif;font-size:13px;color:var(--ink-mid);line-height:1.6}
+.cta-section{background:linear-gradient(135deg,var(--charcoal-2),var(--charcoal-3));color:#fff;padding:60px 20px;text-align:center}
+.cta-chars{font-size:40px;opacity:.15;letter-spacing:12px;margin-bottom:14px}
+.cta-section h2{color:#fff;font-size:clamp(22px,3vw,32px);margin-bottom:12px}
+.cta-section p{font-family:'Nunito',sans-serif;font-size:15px;color:rgba(255,255,255,.55);margin-bottom:28px}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:680px){.hero-inner{grid-template-columns:1fr}.hero-preview{display:none}.tracks-grid{grid-template-columns:1fr}.stats-inner{grid-template-columns:1fr 1fr}.steps-grid{grid-template-columns:1fr}}
+
+/* TRACK HERO */
+.track-hero{background:linear-gradient(145deg,var(--charcoal-2),var(--charcoal-3));padding:38px 0 28px}
+.track-hero-inner{max-width:var(--max);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.track-hero h1{color:#fff;margin-bottom:8px}
+.track-hero-sub{font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.55);margin-bottom:20px;line-height:1.6}
+.track-bg-char{font-size:120px;color:rgba(255,255,255,.06);line-height:1;flex-shrink:0}
+.track-progress-row{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--ink-mid);display:flex;align-items:center;gap:10px;margin-bottom:28px;padding-top:8px}
+.track-progress-row .bar{flex:1;max-width:180px}
+
+/* PRACTICE SHEET NUDGE */
+.practice-nudge{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,var(--lavender-bg),var(--coral-bg));
+  border:2px solid var(--paper-3);border-radius:var(--rl);
+  padding:14px 18px;margin:0 0 28px;
+  text-decoration:none;color:var(--ink);
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 2px 8px rgba(124,111,247,.08);
+}
+.practice-nudge:hover{
+  transform:translateY(-2px);
+  border-color:var(--lavender);
+  box-shadow:0 6px 20px rgba(124,111,247,.18);
+}
+.practice-nudge-icon{
+  font-size:28px;flex-shrink:0;line-height:1;
+}
+.practice-nudge-body{flex:1;min-width:0}
+.practice-nudge-title{
+  font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;
+  color:var(--ink);margin-bottom:2px;
+}
+.practice-nudge-sub{
+  font-size:12px;color:var(--ink-mid);font-weight:600;
+}
+.practice-nudge-cta{
+  font-size:12px;font-weight:800;color:var(--lavender);
+  background:var(--white);border:1.5px solid var(--lavender);
+  padding:8px 14px;border-radius:20px;flex-shrink:0;
+  transition:all .15s;
+}
+.practice-nudge:hover .practice-nudge-cta{
+  background:var(--lavender);color:#fff;
+}
+
+/* KANJI INDEX */
+.kanji-tile{background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rl);padding:14px 8px;text-align:center;cursor:pointer;transition:all .18s cubic-bezier(.34,1.56,.64,1)}
+.kanji-tile:hover{border-color:var(--lavender);transform:translateY(-3px) scale(1.03);box-shadow:var(--shadow)}
+.kanji-tile.done{background:var(--mint-bg);border-color:var(--mint)}
+.kanji-char{font-size:32px;display:block;line-height:1.2;margin-bottom:4px}
+.kanji-meaning{font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;color:var(--ink-muted);display:block}
+.kanji-read{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;color:var(--lavender);display:block;margin-top:1px}
+.kanji-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+
+/* COMING SOON */
+.kanji-tile.locked{background:var(--paper-2);border-color:var(--paper-3);cursor:default;opacity:.5;pointer-events:none}
+.kanji-tile.recording{background:var(--paper-2);border-color:var(--paper-3);cursor:default}
+.kanji-tile.recording:hover{transform:none;box-shadow:none;border-color:var(--paper-3)}
+.lock-badge{display:inline-block;font-family:'Nunito',sans-serif;font-size:9px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:10px;margin-top:2px;background:var(--yellow-bg);color:#9a7200;border:1.5px solid #ffe070}
+.coming-soon-banner{background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rx);padding:40px 28px;text-align:center;margin:28px 0;box-shadow:var(--shadow-card)}
+.coming-soon-banner h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.coming-soon-banner p{font-family:'Nunito',sans-serif;font-size:14px;color:var(--ink-mid);margin-bottom:22px;line-height:1.6}
+.subscribe-cta{background:linear-gradient(135deg,var(--charcoal-2),var(--charcoal-3));border-radius:var(--rl);padding:22px;text-align:center;margin:20px 0}
+.subscribe-cta p{font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin-bottom:12px;line-height:1.5}
+
+/* DUAL TRACK */
+.dual-tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+@media(max-width:680px){.dual-tracks{grid-template-columns:1fr}}
+.track-section-card{background:var(--white);border:2px solid var(--paper-3);border-radius:var(--rx);overflow:hidden;box-shadow:var(--shadow-card)}
+.track-section-head{padding:20px 22px 16px;border-bottom:2px solid var(--paper-3)}
+.track-section-body{padding:16px 22px 20px}
+.grade-pills{display:flex;gap:6px;flex-wrap:wrap}
+.grade-pill{font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;padding:4px 13px;border-radius:20px;border:2px solid var(--paper-3);cursor:pointer;color:var(--ink-mid);transition:all .15s;background:transparent}
+.grade-pill:hover{border-color:var(--lavender);color:var(--lavender);background:var(--lavender-bg)}
+.grade-pill.live{border-color:var(--mint);color:#008a72;background:var(--mint-bg)}
+.grade-pill.partial{border-color:var(--yellow);color:#9a7200;background:var(--yellow-bg)}
+.grade-pill.cs{border-style:dashed;opacity:.5;cursor:default}
+.grade-pill.cs:hover{border-color:var(--paper-3);color:var(--ink-muted);background:transparent}
+
+/* KANJI LESSON HERO */
+.kanji-hero{background:linear-gradient(145deg,var(--charcoal-2),var(--charcoal-3));padding:38px 0 28px}
+.kanji-hero-inner{max-width:var(--max);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.kanji-big{font-size:130px;color:rgba(255,255,255,.07);line-height:1;flex-shrink:0}
+.kanji-hero h1{color:#fff;font-size:clamp(26px,3.5vw,44px);font-weight:800;margin-bottom:6px}
+.kanji-hero-sub{font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.55);margin-bottom:20px;line-height:1.5}
+/* ============ MOBILE OVERRIDES ============ */
+/* Tablet & smaller */
+@media(max-width:900px){
+  .tracks-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* Phone */
+@media(max-width:680px){
+  body{font-size:15px;line-height:1.6}
+  html,body{overflow-x:hidden}
+
+  /* Nav */
+  #nav{padding:0 14px}
+  .nav-logo-img{height:32px}
+  .nav-logo-badge{width:32px;height:32px;font-size:16px}
+  .nav-logo-text{font-size:13px}
+  .nav-yt{font-size:10px;padding:5px 10px}
+
+  /* Wrap padding tighter on mobile */
+  .wrap{padding:0 16px}
+
+  /* Hero */
+  .hero-inner{padding:32px 16px 36px;gap:20px;grid-template-columns:1fr}
+  .hero h1{font-size:30px;margin-bottom:12px;line-height:1.15}
+  .hero-sub{font-size:14px;margin-bottom:20px;line-height:1.6}
+  .hero-tag{font-size:10px;margin-bottom:10px}
+  .hero-deco{font-size:80px;right:-10px;top:-10px}
+  .hero-btns{gap:8px}
+
+  /* Stats — 2x2 instead of 4 */
+  .stats-inner{grid-template-columns:1fr 1fr;padding:0 16px}
+  .stat-item{padding:14px 0;border-right:none}
+  .stat-item:nth-child(odd){border-right:1.5px solid var(--paper-3)}
+  .stat-item:nth-child(1),.stat-item:nth-child(2){border-bottom:1.5px solid var(--paper-3)}
+  .stat-num{font-size:22px}
+
+  /* Tracks section */
+  .tracks-section{padding:36px 0}
+  .tracks-grid{grid-template-columns:1fr;gap:14px}
+  .section-eyebrow{font-size:10px;margin-bottom:6px}
+  .section-title{font-size:22px;margin-bottom:8px;line-height:1.25}
+  .section-sub{font-size:13px;margin-bottom:24px}
+  .track-head{padding:20px}
+
+  /* Track hero (hiragana / katakana / kanji landing) */
+  .track-hero{padding:28px 0 22px}
+  .track-hero-inner{padding:0 16px;gap:14px;grid-template-columns:1fr auto}
+  .track-hero h1{font-size:26px;margin-bottom:6px;line-height:1.2}
+  .track-hero-sub{font-size:13px;margin-bottom:14px;line-height:1.5}
+  .track-bg-char{font-size:64px}
+  .track-progress-row{font-size:11px;margin-bottom:20px;padding-top:6px;gap:8px}
+
+  /* Practice nudge — tighten on mobile */
+  .practice-nudge{padding:12px 14px;gap:10px;margin-bottom:22px}
+  .practice-nudge-icon{font-size:24px}
+  .practice-nudge-title{font-size:14px}
+  .practice-nudge-sub{font-size:11px}
+  .practice-nudge-cta{font-size:11px;padding:6px 11px}
+
+  /* Kanji hero (lesson page) */
+  .kanji-hero{padding:28px 0 22px}
+  .kanji-hero-inner{padding:0 16px;gap:14px}
+  .kanji-hero h1{font-size:24px;margin-bottom:4px;line-height:1.2}
+  .kanji-hero-sub{font-size:13px;margin-bottom:14px;line-height:1.5}
+  .kanji-big{font-size:80px}
+
+  /* Kanji grid — smaller tiles */
+  .kanji-grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+  .kanji-tile{padding:12px 6px}
+  .kanji-char{font-size:28px}
+  .kanji-meaning,.kanji-read{font-size:9px}
+
+  /* Lesson grid (video + sidebar) */
+  .lesson-grid{grid-template-columns:1fr;gap:24px}
+  .video-wrap{margin-bottom:20px;border-radius:14px}
+
+  /* Sidebar */
+  .sidebar-card-head{font-size:11px;padding:14px 16px}
+  .sidebar-card-body{padding:14px 16px}
+
+  /* Section card content (track sections, dual tracks) */
+  .track-section-head{padding:18px 18px 14px}
+  .track-section-body{padding:14px 18px 18px}
+  .grade-pill{font-size:10px;padding:4px 11px}
+
+  /* Coming soon */
+  .coming-soon-banner{padding:32px 20px;margin:20px 0}
+  .coming-soon-banner h3{font-size:19px}
+  .coming-soon-banner p{font-size:13px;margin-bottom:18px}
+
+  /* Subscribe CTA */
+  .subscribe-cta{padding:18px;margin:16px 0}
+  .subscribe-cta p{font-size:12px}
+
+  /* Hero kana preview tiles — keep visible but smaller */
+  .hero-right{display:none}
+
+  /* Footer */
+  .footer-inner{padding:18px 16px;gap:10px;justify-content:center;text-align:center}
+  .footer-logo{align-items:center}
+  .footer-logo-img{height:36px}
+}
+
+/* Very small phones */
+@media(max-width:380px){
+  .nav-logo-text{display:none}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat-num{font-size:20px}
+  .hero h1{font-size:26px}
+  .kanji-grid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px}
+  .kanji-char{font-size:24px}
+  .practice-nudge{padding:11px 12px;gap:8px}
+  .practice-nudge-icon{font-size:20px}
+  .practice-nudge-cta{padding:5px 9px;font-size:10px}
+}
+
+</style>
+</head>
 <body>
-<nav id="mobile_nav" class="fluid hide_tablet hide_desktop">
-		<ul id="list_mobile_nav" class="fluid fluidList">
-			<li class="item_list_mobile_nav"><a href=".">Home</a></li>
-			<li class="item_list_mobile_nav mobile_dropdown">
-				<input type="checkbox" />
-				<a href="#" data-toggle="mobile_dropdown">Lessons</a>
-				<ul class="fluid fluidList mobile_dropdown-menu">
-					<li><a href="lessons/kanji/numbers/1-10">Kanji</a></li>
-                    <li><a href="lessons/hiragana/aiueo">Hiragana</a></li>
-					<li><a href="lessons/katakana/aiueo">Katakana</a></li>
-				</ul>
-			</li>
-			<li class="item_list_mobile_nav mobile_dropdown">
-				<input type="checkbox" />
-				<a href="#" data-toggle="mobile_dropdown">Practice</a>
-				<ul class="fluid fluidList mobile_dropdown-menu">
-					<li><a href="practice/kanji/numbers/1-10">Kanji</a></li>
-                    <li><a href="practice/hiragana/aiueo">Hiragana</a></li>
-					<li><a href="practice/katakana/aiueo">Katakana</a></li>
-				</ul>
-			</li>
-			<li class="item_list_mobile_nav"><a href="http://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1">Videos</a></li>
-			<li class="item_list_mobile_nav mobile_dropdown">
-            	<input type="checkbox" />
-                <a href="#" data-toggle="mobile_dropdown">Feedback</a>
-                <ul class="fluid fluidList mobile_dropdown-menu">
-                	<li><a href="survey/jp">日本語</a></li>
-                    <li><a href="survey/en">English</a></li>
-                </ul>
-            </li>
-		</ul>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="navigate('home')">
+    <img src="/assets/learn-kanji-logo.jpg" alt="Learn Kanji" class="nav-logo-img">
+  </div>
+  <div class="nav-links" id="nav-links">
+    <button onclick="navigate('hiragana')" data-route="hiragana">Hiragana</button>
+    <button onclick="navigate('katakana')" data-route="katakana">Katakana</button>
+    <button onclick="navigate('kanji',{grade:1})" data-route="kanji">G1</button>
+    <button onclick="navigate('kanji',{grade:2})" data-route="kanji2">G2</button>
+    <button onclick="navigate('kanji',{grade:3})" data-route="kanji3">G3</button>
+    <button onclick="navigate('kanji',{grade:4})" data-route="kanji4">G4</button>
+    <button onclick="navigate('jlpt',{level:'N5'})" data-route="jlptN5">N5</button>
+    <button onclick="navigate('jlpt',{level:'N4'})" data-route="jlptN4">N4</button>
+    <button onclick="navigate('jlpt',{level:'N3'})" data-route="jlptN3">N3</button>
+  </div>
+  <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank" class="nav-yt sans">Subscribe</a>
 </nav>
 
-<div class="slideshow">
-    <figure class="bg" style="background-image:url(images/torii_80_1045.jpg)"></figure>
-    <figure class="bg" style="background-image:url(images/yorunohashi_80_1045.jpg)"></figure>
-    <figure class="bg" style="background-image:url(images/sakura_30_1045.jpg)"></figure>
-    <figure class="bg" style="background-image:url(images/onigawara_80_1045.jpg)"></figure>
-    <figure class="bg" style="background-image:url(images/sora_80_1045.jpg)"></figure>
-</div>
-<div id="wrapper">
-<div class="gridContainer clearfix">
-	<div id="head_container_1" class="hide_desktop hide_tablet">
-        <div id="head_container_2">
-            <header id="mobile_header" class="fluid">
-                <div>
-                    <figure>
-                        <img class="header_img" src="images/header_20160121.jpg" /><!--1488x155-->
-                    </figure>
-                </div>
-            </header>
-            <div id="menu_button"></div>
-        </div>
+<!-- APP ROOT -->
+<div id="app"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="/assets/learn-kanji-logo.jpg" alt="Learn Kanji" class="footer-logo-img">
+      <div class="footer-logo-domain sans">kanjivideos.com</div>
+      <div class="footer-tagline sans">A <span class="pickles-mark">Pickles Books</span> project</div>
+      <!-- When picklesbooks.com is live, swap the line above for:
+      <div class="footer-tagline sans">A <a href="https://picklesbooks.com" target="_blank" class="pickles-link">Pickles Books</a> project</div>
+      -->
     </div>
-    <div id="mobile_social_nav" class="fluid hide_desktop hide_tablet">
-		<ul>
-			<li><a href="https://twitter.com/kanjivideos" target="_blank"><img src="images/twitter_20.png" /></a></li>
-			<li><a href="https://plus.google.com/u/0/b/108721498261595166011/108721498261595166011/" target="_blank"><img src="images/gp_20.png" style="background-color:#FFF;" /></a></li>
-			<li><a href="https://www.facebook.com/Learn-Kanji-1049666608407649/" target="_blank"><img src="images/fb_29.png" /></a></li>
-			<li><a href="http://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"><img src="images/yt_24.png" /></a></li>
-		</ul>
-	</div>
-     
-	<header id="header" class="fluid hide_mobile">
-    	<div>
-            <figure>
-                <img class="header_img" src="images/banner_slim.jpg" /><!--1488x145, originally 1488x155-->
-            </figure>
-        </div>
-		<nav id="main_nav" class="fluid">
-            <ul id="list_main_nav" class="fluid fluidList">
-                <li class="item_list_main_nav"><a href=".">Home</a></li>
-                <li class="item_list_main_nav dropdown">
-                    <input type="checkbox" />
-                    <a href="#" data-toggle="dropdown">Lessons</a>
-                    <ul class="fluid fluidList dropdown-menu">
-                        <li><a href="lessons/kanji/numbers/1-10">Kanji</a></li>
-                    	<li><a href="lessons/hiragana/aiueo">Hiragana</a></li>
-						<li><a href="lessons/katakana/aiueo">Katakana</a></li>
-                    </ul>
-                </li>
-                <li class="item_list_main_nav dropdown">
-                    <input type="checkbox" />
-                    <a href="#" data-toggle="dropdown">Practice</a>
-                    <ul class="fluid fluidList dropdown-menu">
-						<li><a href="practice/kanji/numbers/1-10">Kanji</a></li>
-                    	<li><a href="practice/hiragana/aiueo">Hiragana</a></li>
-						<li><a href="practice/katakana/aiueo">Katakana</a></li>
-                    </ul>
-                </li>
-                <li class="item_list_main_nav"><a href="http://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1">Videos</a></li>
-                <li class="item_list_main_nav dropdown">
-                    <input type="checkbox" />
-                    <a href="#" data-toggle="dropdown">Feedback</a>
-                    <ul class="fluid fluidList dropdown-menu">
-                        <li><a href="survey/jp">日本語</a></li>
-                        <li><a href="survey/en">English</a></li>
-                    </ul>
-                </li>
-            </ul>
-		</nav>
-        <nav id="social_nav" class="fluid">
-            <ul>
-                <li><a href="http://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"><img src="images/yt_48.png" /></a></li>
-                <li><a href="https://www.facebook.com/Learn-Kanji-1049666608407649/" target="_blank"><img src="images/fb_50.png" /></a></li>
-                <li><a href="https://plus.google.com/u/0/b/108721498261595166011/108721498261595166011/" target="_blank"><img src="images/gp_40.png" style="background-color: #FFF;" /></a></li>
-                <li><a href="https://twitter.com/kanjivideos" target="_blank"><img src="images/twitter_40.png" /></a></li>
-            </ul>
-		</nav>
-    </header>
-	<article class="article_left hide_mobile hide_tablet">
-    	<div class="content_header"><p class="study_header">newest lesson</p></div>
-        <div id="yt_player" class="video"></div>
-	</article>
-    <article class="article_right hide_mobile hide_tablet">
-		<div class="content_header"><p class="study_header">most watched lesson</p></div>
-		<div id="yt_player_top" class="video"></div>
-    </article>
-    <div class="spacer"></div>
-    <div class="ad1 hide_mobile hide_tablet">
-		<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-            <!-- kanjivideos.com responsive ad 1 -->
-            <ins class="adsbygoogle"
-                 style="display:block;background:none;"
-                 data-ad-client="ca-pub-3022696282840036"
-                 data-ad-slot="4094958307"
-                 data-ad-format="auto"></ins>
-        <script>
-			(adsbygoogle = window.adsbygoogle || []).push({});
-		</script>
+    <div class="footer-links">
+      <button onclick="navigate('hiragana')">Hiragana</button>
+      <button onclick="navigate('katakana')">Katakana</button>
+      <button onclick="navigate('kanji')">Grade 1 Kanji</button>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw" target="_blank" style="font-family:-apple-system,sans-serif;font-size:12px;color:#777">YouTube</a>
     </div>
-    <article class="article_off_center hide_desktop">
-    	<div class="content_header"><p class="study_header">newest lesson</p></div>
-        <div id="yt_player_mobile" class="video"></div>
-        <div class="spacer"></div>
-        <div class="ad2">
-			<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-                <!-- kanjivideos.com responsive ad 1 -->
-                <ins class="adsbygoogle"
-                     style="display:block;background:none;"
-                     data-ad-client="ca-pub-3022696282840036"
-                     data-ad-slot="4094958307"
-                     data-ad-format="auto"></ins>
-            <script>
-				(adsbygoogle = window.adsbygoogle || []).push({});
-			</script>
-        </div>
-        <div class="spacer"></div>
-        <div class="content_header"><p class="study_header">most watched lesson</p></div>
-        <div id="yt_player_mobile_top" class="video"></div>
-        <script>
-			//youtube userid: m3g3BaG0sJgKkgdY_tqQJA
-			//youtube channelid: UCm3g3BaG0sJgKkgdY_tqQJA (sunlit smile) UC51gxSowZE5MkdW2LSDBDAw (learn kanji)
-			//youtube API key: AIzaSyAm49ssod6RbWkz9RBawPxhssOy_Z2lkak (sunlit smile) AIzaSyDD3amhtKPwXxhjH1d-C9YM770bnFhzQq8 (learn kanji)
-			//youtube uploads playlist ID: UUm3g3BaG0sJgKkgdY_tqQJA (sunlit smile) UU51gxSowZE5MkdW2LSDBDAw (learn kanji)
-			//videoId: -5avjj4DQFE
-			var smallPlayer = document.getElementById('yt_player_mobile');
-			var largePlayer = document.getElementById('yt_player');
-			var smallTopPlayer = document.getElementById('yt_player_mobile_top');
-			var largeTopPlayer = document.getElementById('yt_player_top');
-			var width = '420';
-			var height = '315';
-			var frameborder = '0';
-			var url = 'http://www.youtube.com/embed/';
-			var quote = '"';
-			
-			var newVideoId;
-					
-			function handleYtResponse (response) {
-				var video = response.items[0];
-				newVideoId = video.snippet.resourceId.videoId;
-				smallPlayer.innerHTML += "<iframe width =" + quote + width + quote + " height=" + quote + height + quote + " src=" + quote + url + newVideoId + quote + " frameborder=" + quote + frameborder + quote + " allowfullscreen></iframe>";
-				largePlayer.innerHTML += "<iframe width =" + quote + width + quote + " height=" + quote + height + quote + " src=" + quote + url + newVideoId + quote + " frameborder=" + quote + frameborder + quote + " allowfullscreen></iframe>";
-			}
-			
-			//function randomVideo (videoCount) {
-			//	return Math.floor((Math.random() * videoCount) + 1);
-			//}
-			
-			//function handleYtTopResponse (response) {
-			//	var videoCount = response.items.length;
-			//	var videoNumber = randomVideo(videoCount);
-			//	
-			//	/*var videoNumber = Math.floor((Math.random() * videoCount) + 1);*/
-			//	var video = response.items[videoNumber - 1];
-			//	var randomVideoId = video.snippet.resourceId.videoId;
-			//	
-			//	var updatedVideoId;
-			//	
-			//	if (randomVideoId == newVideoId) {
-			//		updatedVideoId = randomVideo(videoCount);
-			//	} else {
-			//		updatedVideoId = randomVideoId;
-			//	}
-				
-			//	smallTopPlayer.innerHTML += "<iframe width =" + quote + width + quote + " height=" + quote + height + quote + " src=" + quote + url + updatedVideoId + quote + " frameborder=" + quote + frameborder + quote + " allowfullscreen></iframe>";
-			//	largeTopPlayer.innerHTML += "<iframe width =" + quote + width + quote + " height=" + quote + height + quote + " src=" + quote + url + updatedVideoId + quote + " frameborder=" + quote + frameborder + quote + " allowfullscreen></iframe>";
-			//}
-			function handleYtTopResponse (response) {
-				var video = response.items[0];
-				var videoId = video.id.videoId;
-				smallTopPlayer.innerHTML += "<iframe width =" + quote + width + quote + " height=" + quote + height + quote + " src=" + quote + url + videoId + quote + " frameborder=" + quote + frameborder + quote + " allowfullscreen></iframe>";
-				largeTopPlayer.innerHTML += "<iframe width =" + quote + width + quote + " height=" + quote + height + quote + " src=" + quote + url + videoId + quote + " frameborder=" + quote + frameborder + quote + " allowfullscreen></iframe>";
-			}
-		</script>
-		<script src="https://www.googleapis.com/youtube/v3/playlistItems?playlistId=UU51gxSowZE5MkdW2LSDBDAw&part=snippet&maxResults=1&callback=handleYtResponse&key=AIzaSyDD3amhtKPwXxhjH1d-C9YM770bnFhzQq8"></script>
-        <script src="https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UC51gxSowZE5MkdW2LSDBDAw&order=viewCount&type=video&maxResults=1&callback=handleYtTopResponse&key=AIzaSyDD3amhtKPwXxhjH1d-C9YM770bnFhzQq8"></script>
-        <!--<script src="https://www.googleapis.com/youtube/v3/playlistItems?playlistId=UU51gxSowZE5MkdW2LSDBDAw&part=snippet&maxResults=50&callback=handleYtTopResponse&key=AIzaSyDD3amhtKPwXxhjH1d-C9YM770bnFhzQq8"></script>-->
-        <div class="spacer"></div>
-    </article>
-    </div>
-	<div id="footer">
-    	©2015-2017 Learn Kanji
-    </div>
-</div>
-<script src="js/menu-close.js" type="text/javascript"></script>
-<script src="js/hammer.min.js"></script>
-<script src="js/better-simple-slideshow.min.js"></script>
+  </div>
+  <div class="footer-copy sans">© 2015–2026 Pickles Books, LLC · kanjivideos.com</div>
+</footer>
+
+<script src="/data.js"></script>
 <script>
-	var opts = {
-		auto : {
-			speed : 16000, 
-			pauseOnHover : false
-		},
-		fullScreen : false, 
-		swipe : false
-	};
-	var opts2 = {
-		auto : {
-			speed : 5500, 
-			pauseOnHover : false
-		},
-		fullScreen : false, 
-		swipe : false
-	};
-	makeBSS('.slideshow', opts);
+// Track status metadata — drives locked/coming-soon UI
+const TRACK_STATUS = {
+  grade: {
+    1:{status:"live",      label:"Grade 1", jp:"小学一年生", jlpt:"N5",   desc:"Numbers, nature, sky, people, directions, school"},
+    2:{status:"live",      label:"Grade 2", jp:"小学二年生", jlpt:"N5/4", desc:"Family, seasons, nature, verbs, places, objects"},
+    3:{status:"partial",   label:"Grade 3", jp:"小学三年生", jlpt:"N4",   desc:"Society, environment, emotions, concepts"},
+    4:{status:"partial",   label:"Grade 4", jp:"小学四年生", jlpt:"N4/3", desc:"Government, science, history, arts"},
+    5:{status:"coming-soon",label:"Grade 5",jp:"小学五年生", jlpt:"N3",   desc:"Economy, technology, philosophy"},
+    6:{status:"coming-soon",label:"Grade 6",jp:"小学六年生", jlpt:"N3/2", desc:"Advanced society, history, literature"},
+  },
+  jlpt: {
+    N5:{status:"live",       label:"JLPT N5", desc:"~100 kanji · absolute beginner level"},
+    N4:{status:"partial",    label:"JLPT N4", desc:"~300 additional kanji · elementary level"},
+    N3:{status:"partial",    label:"JLPT N3", desc:"~500 additional kanji · intermediate level"},
+    N2:{status:"coming-soon",label:"JLPT N2", desc:"~1000 additional kanji · upper intermediate"},
+    N1:{status:"coming-soon",label:"JLPT N1", desc:"All kanji · advanced level"},
+  }
+};
 </script>
 <script>
-	$(document).ready(function(pushMenu) {
-        $mobile_nav = $('#mobile_nav');
-		$wrapper = $('#wrapper');
-		$menu_button = $('#head_container_2');
-		$body = $('body');
-		$html = $('html');
-		
-		$menu_button.click(function() {
-			$mobile_nav.toggleClass('mobile_nav_push');
-			$wrapper.toggleClass('wrapper_push');
-			$body.toggleClass('body_push');
-			$html.toggleClass('html_push');
-		});
+/* ============================================================
+   STATE & ROUTER (hash-based URLs with back/forward support)
+   ============================================================ */
+const state = {
+  route: 'home',
+  params: {},
+};
+
+// Convert route+params → clean URL path
+/* ============================================================
+   URL SLUGS — descriptive, SEO-friendly URLs
+   ============================================================ */
+
+// Number-word slugs for kanji grades (matches old URL convention)
+const GRADE_SLUGS = ['','one','two','three','four','five','six'];
+const SLUG_TO_GRADE = { one:1, two:2, three:3, four:4, five:5, six:6 };
+
+// Slugify helper — lowercase, alphanumeric + hyphens only
+function slugify(s) {
+  return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+
+// Pick the most natural reading for a URL slug.
+// Prefer kun (native Japanese reading) when it's a clean standalone word.
+// Fall back to rom (on'yomi) when kun is a verb/adj stem (has · okurigana split) or empty.
+function readingSlug(item) {
+  const kun = (item.kun||'').trim();
+  if (!kun) return slugify(item.rom);
+  const first = kun.split(',')[0].trim();
+  if (first.includes('·') || first.includes('・')) return slugify(item.rom);
+  return slugify(first);
+}
+
+// Build kanji slug→indices map per grade and per JLPT level
+// Output: { '1': { 'ichi': [0,0], 'ni': [0,1], ... }, ... }
+const KANJI_SLUG_MAPS = { grade: {}, jlpt: {} };
+const KANJI_INDEX_TO_SLUG = { grade: {}, jlpt: {} };
+// Legacy meaning slugs (from old static site URLs) — map to new reading slugs
+const LEGACY_MEANING_MAP = { grade: {}, jlpt: {} };
+
+function buildSlugMaps() {
+  for (let g = 1; g <= 6; g++) {
+    if (!DATA.grade[g]) continue;
+    KANJI_SLUG_MAPS.grade[g] = {};
+    KANJI_INDEX_TO_SLUG.grade[g] = {};
+    LEGACY_MEANING_MAP.grade[g] = {};
+    const used = {};
+    DATA.grade[g].sections.forEach((sec, si) => {
+      sec.items.forEach((item, ii) => {
+        let sl = readingSlug(item);
+        if (used[sl]) sl = slugify(readingSlug(item) + '-' + item.meaning);
+        used[sl] = true;
+        KANJI_SLUG_MAPS.grade[g][sl] = [si, ii];
+        KANJI_INDEX_TO_SLUG.grade[g][si+'-'+ii] = sl;
+        // Track legacy meaning slug → new reading slug (for old SEO URLs)
+        const meanSlug = slugify(item.meaning);
+        if (meanSlug !== sl) LEGACY_MEANING_MAP.grade[g][meanSlug] = sl;
+      });
     });
+  }
+  ['N5','N4','N3','N2','N1'].forEach(lv => {
+    if (!DATA.jlpt[lv]) return;
+    KANJI_SLUG_MAPS.jlpt[lv] = {};
+    KANJI_INDEX_TO_SLUG.jlpt[lv] = {};
+    LEGACY_MEANING_MAP.jlpt[lv] = {};
+    const used = {};
+    DATA.jlpt[lv].sections.forEach((sec, si) => {
+      sec.items.forEach((item, ii) => {
+        let sl = readingSlug(item);
+        if (used[sl]) sl = slugify(readingSlug(item) + '-' + item.meaning);
+        used[sl] = true;
+        KANJI_SLUG_MAPS.jlpt[lv][sl] = [si, ii];
+        KANJI_INDEX_TO_SLUG.jlpt[lv][si+'-'+ii] = sl;
+        const meanSlug = slugify(item.meaning);
+        if (meanSlug !== sl) LEGACY_MEANING_MAP.jlpt[lv][meanSlug] = sl;
+      });
+    });
+  });
+}
+buildSlugMaps();
+
+// Build kana row slug map (e.g. 'aiueo' → 0, 'kakikukeko' → 1)
+const KANA_ROW_SLUGS = ['aiueo','kakikukeko','sashisuseso','tachitsuteto','naninuneno','hahihuheho','mamimumemo','yayuyo','rarirurero','wawon'];
+const SLUG_TO_KANA_ROW = {};
+KANA_ROW_SLUGS.forEach((s, i) => SLUG_TO_KANA_ROW[s] = i);
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+function routeToPath(route, params) {
+  if (route === 'home') return '/';
+  if (route === 'hiragana' || route === 'katakana') return `/${route}`;
+  if (route === 'lesson') {
+    const slug = KANA_ROW_SLUGS[params.rowIdx] || KANA_ROW_SLUGS[0];
+    return `/${params.track}/${slug}`;
+  }
+  if (route === 'kanji') {
+    const slug = GRADE_SLUGS[params.grade] || 'one';
+    return `/grade-${slug}`;
+  }
+  if (route === 'kanji-lesson') {
+    const gradeSlug = GRADE_SLUGS[params.grade] || 'one';
+    const itemSlug = (KANJI_INDEX_TO_SLUG.grade[params.grade]||{})[params.sectionIdx+'-'+params.itemIdx] || 'item';
+    return `/grade-${gradeSlug}/${itemSlug}`;
+  }
+  if (route === 'jlpt') return `/jlpt/${(params.level||'N5').toLowerCase()}`;
+  if (route === 'jlpt-lesson') {
+    const lv = params.level || 'N5';
+    const itemSlug = (KANJI_INDEX_TO_SLUG.jlpt[lv]||{})[params.sectionIdx+'-'+params.itemIdx] || 'item';
+    return `/jlpt/${lv.toLowerCase()}/${itemSlug}`;
+  }
+  return '/';
+}
+
+// Parse URL path back into {route, params}
+function pathToRoute(path) {
+  path = (path || '/').replace(/^\/|\/$/g, '');
+  if (!path) return { route: 'home', params: {} };
+  const parts = path.split('/').filter(Boolean);
+  const [first, ...rest] = parts;
+
+  // Hiragana / katakana
+  if (first === 'hiragana' || first === 'katakana') {
+    if (rest.length === 0) return { route: first, params: {} };
+    const rowIdx = SLUG_TO_KANA_ROW[rest[0]];
+    if (rowIdx !== undefined) return { route: 'lesson', params: { track: first, rowIdx } };
+    return { route: first, params: {} };
+  }
+
+  // Kanji grades — /grade-one or /grade-one/item-slug
+  if (first.startsWith('grade-')) {
+    const gradeWord = first.slice(6);
+    const grade = SLUG_TO_GRADE[gradeWord] || 1;
+    if (rest.length === 0) return { route: 'kanji', params: { grade } };
+    let indices = (KANJI_SLUG_MAPS.grade[grade]||{})[rest[0]];
+    if (indices) return { route: 'kanji-lesson', params: { grade, sectionIdx: indices[0], itemIdx: indices[1] } };
+    // Legacy: try old meaning-based slug from kanjivideos.com static site
+    const legacy = (LEGACY_MEANING_MAP.grade[grade]||{})[rest[0]];
+    if (legacy) {
+      indices = KANJI_SLUG_MAPS.grade[grade][legacy];
+      if (indices) return { route: 'kanji-lesson', params: { grade, sectionIdx: indices[0], itemIdx: indices[1], _redirect: true } };
+    }
+    return { route: 'kanji', params: { grade } };
+  }
+
+  // JLPT — /jlpt/n5 or /jlpt/n5/item-slug
+  if (first === 'jlpt') {
+    const level = (rest[0] || 'n5').toUpperCase();
+    if (rest.length === 1) return { route: 'jlpt', params: { level } };
+    let indices = (KANJI_SLUG_MAPS.jlpt[level]||{})[rest[1]];
+    if (indices) return { route: 'jlpt-lesson', params: { level, sectionIdx: indices[0], itemIdx: indices[1], isJlpt: true } };
+    const legacy = (LEGACY_MEANING_MAP.jlpt[level]||{})[rest[1]];
+    if (legacy) {
+      indices = KANJI_SLUG_MAPS.jlpt[level][legacy];
+      if (indices) return { route: 'jlpt-lesson', params: { level, sectionIdx: indices[0], itemIdx: indices[1], isJlpt: true, _redirect: true } };
+    }
+    return { route: 'jlpt', params: { level } };
+  }
+
+  // Legacy numeric fallbacks — keeps old SPA URLs working
+  if (first === 'kanji') {
+    const grade = +rest[0] || 1;
+    if (rest.length === 1) return { route: 'kanji', params: { grade } };
+    return { route: 'kanji-lesson', params: { grade, sectionIdx: +rest[1], itemIdx: +rest[2] } };
+  }
+
+  return { route: 'home', params: {} };
+}
+
+// Main navigation — pushState + render
+function navigate(route, params={}, opts={}) {
+  state.route = route;
+  state.params = params;
+  const path = routeToPath(route, params);
+  // Legacy slug arrived → replace URL with canonical version (no extra history entry)
+  if (params._redirect && location.pathname !== path) {
+    history.replaceState({ route, params }, '', path);
+  } else if (!opts.skipPush && location.pathname !== path) {
+    history.pushState({ route, params }, '', path);
+  }
+  render();
+  if (window.trackPageView) trackPageView(path, document.title);
+  if (!opts.skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('#nav-links button').forEach(b => {
+    b.classList.toggle('active', b.dataset.route === route);
+  });
+}
+
+// Back/forward support
+window.addEventListener('popstate', () => {
+  const parsed = pathToRoute(location.pathname);
+  state.route = parsed.route;
+  state.params = parsed.params;
+  // If legacy URL, replace with canonical version
+  if (parsed.params._redirect) {
+    const canonical = routeToPath(parsed.route, parsed.params);
+    if (canonical !== location.pathname) history.replaceState({ route: parsed.route, params: parsed.params }, '', canonical);
+  }
+  render();
+  if (window.trackPageView) trackPageView(location.pathname, document.title);
+  document.querySelectorAll('#nav-links button').forEach(b => {
+    b.classList.toggle('active', b.dataset.route === parsed.route);
+  });
+});
+
+/* ============================================================
+   PROGRESS (localStorage)
+   ============================================================ */
+function getDone() {
+  try { return JSON.parse(localStorage.getItem('kv_done')||'[]'); }
+  catch { return []; }
+}
+function markDone(id) {
+  const d = getDone(); if (!d.includes(id)) d.push(id);
+  localStorage.setItem('kv_done', JSON.stringify(d));
+}
+function isDone(id) { return getDone().includes(id); }
+
+/* ============================================================
+   QUIZ ENGINE
+   ============================================================ */
+let quizState = null;
+
+function buildQuiz(chars) {
+  // build question pool: each char appears at least twice, shuffled
+  const pool = [];
+  chars.forEach(c => {
+    const distractors = chars.filter(x => x.rom !== c.rom).map(x => x.rom);
+    const opts = shuffle([c.rom, ...pickRandom(distractors, 3)]);
+    pool.push({ char: c.char, answer: c.rom, options: opts });
+    pool.push({ char: c.char, answer: c.rom, options: shuffle([c.rom, ...pickRandom(distractors, 3)]) });
+  });
+  return shuffle(pool).slice(0, Math.min(pool.length, 10));
+}
+
+function buildKanjiQuiz(items) {
+  const pool = [];
+  items.forEach(k => {
+    const distractors = items.filter(x => x.meaning !== k.meaning).map(x => x.meaning);
+    const opts = shuffle([k.meaning, ...pickRandom(distractors, 3)]);
+    pool.push({ char: k.char, answer: k.meaning, options: opts });
+  });
+  return shuffle(pool).slice(0, Math.min(pool.length, 8));
+}
+
+function shuffle(a) { return [...a].sort(()=>Math.random()-.5); }
+function pickRandom(arr, n) { return shuffle(arr).slice(0, n); }
+
+function initQuiz(questions) {
+  quizState = { questions, current: 0, score: 0, answered: false };
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const el = document.getElementById('quiz-area');
+  if (!el || !quizState) return;
+  const { questions, current, score } = quizState;
+
+  if (current >= questions.length) {
+    const pct = Math.round((score / questions.length) * 100);
+    el.innerHTML = `
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-size:44px;margin-bottom:10px">${pct===100?'🎉':score>questions.length/2?'👍':'📝'}</div>
+        <div class="sans" style="font-size:20px;font-weight:500;margin-bottom:6px">${score}/${questions.length} correct</div>
+        <div class="sans" style="font-size:13px;color:var(--ink-muted);margin-bottom:20px">
+          ${pct===100?'Perfect score!':pct>=70?'Great work — keep going.':'Keep practicing, you\'ve got this.'}
+        </div>
+        <button class="btn btn-primary" onclick="initQuiz(quizState.questions)">Try again</button>
+      </div>`;
+    return;
+  }
+
+  const q = questions[current];
+  quizState.answered = false;
+  el.innerHTML = `
+    <div class="quiz-progress-row">
+      <span class="quiz-counter sans">${current+1} / ${questions.length}</span>
+      <div class="progress-bar" style="flex:1"><div class="progress-fill" style="width:${(current/questions.length)*100}%"></div></div>
+      <span class="quiz-counter sans">${score} ✓</span>
+    </div>
+    <div class="quiz-prompt">${q.char}</div>
+    <div class="quiz-question-label sans">${q.options[0].length > 4 ? 'What does this mean?' : 'How is this romanized?'}</div>
+    <div class="quiz-opts">
+      ${q.options.map(opt => `<button class="quiz-opt" onclick="answerQuiz(this,'${opt}','${q.answer}')">${opt}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfb"></div>`;
+}
+
+function answerQuiz(btn, chosen, correct) {
+  if (!quizState || quizState.answered) return;
+  quizState.answered = true;
+  btn.closest('.quiz-opts').querySelectorAll('.quiz-opt').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.classList.add('correct');
+    else if (b === btn) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('qfb');
+  if (chosen === correct) {
+    quizState.score++;
+    fb.innerHTML = '<span style="color:var(--green)">✓ Correct!</span>';
+  } else {
+    fb.innerHTML = `<span style="color:#c62828">✗ It's "${correct}"</span>`;
+  }
+  setTimeout(() => { quizState.current++; renderQuizQuestion(); }, 1100);
+}
+
+/* ============================================================
+   VIDEO LOADER
+   ============================================================ */
+function bindVideos() {
+  document.querySelectorAll('.video-placeholder').forEach(p => {
+    p.addEventListener('click', () => {
+      const id = p.dataset.vid;
+      const wrap = p.closest('.video-wrap');
+      if (!id) return;
+      wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="autoplay;encrypted-media" allowfullscreen></iframe>`;
+    });
+  });
+}
+
+/* ============================================================
+   RENDER DISPATCHER
+   ============================================================ */
+function render() {
+  const app = document.getElementById('app');
+  const { route, params } = state;
+
+  try {
+    return _renderInner(app, route, params);
+  } catch (err) {
+    console.error('[render error]', err, { route, params, path: location.pathname });
+    app.innerHTML = `<div class="wrap" style="padding:60px 20px;text-align:center">
+      <h2 style="margin-bottom:12px">Something went wrong rendering this page</h2>
+      <p class="sans" style="color:var(--ink-mid);margin-bottom:20px">${(err && err.message) || 'Unknown error'}</p>
+      <button class="btn btn-accent" onclick="navigate('home')">Go to home</button>
+    </div>`;
+  }
+}
+
+function _renderInner(app, route, params) {
+  // Update page title per route — look up actual char/meaning from data
+  let pageTitle = 'Learn Kanji — Hiragana, Katakana & Kanji Video Lessons';
+  if (route === 'hiragana')          pageTitle = 'Hiragana Lessons — Learn Kanji';
+  else if (route === 'katakana')     pageTitle = 'Katakana Lessons — Learn Kanji';
+  else if (route === 'kanji')        pageTitle = `Grade ${params.grade||1} Kanji — Learn Kanji`;
+  else if (route === 'jlpt')         pageTitle = `JLPT ${params.level||'N5'} Kanji — Learn Kanji`;
+  else if (route === 'lesson') {
+    const row = DATA[params.track]?.[params.rowIdx];
+    pageTitle = `${params.track === 'hiragana' ? 'Hiragana' : 'Katakana'} ${row?.label||''} — Learn Kanji`;
+  }
+  else if (route === 'kanji-lesson') {
+    const item = DATA.grade[params.grade]?.sections[params.sectionIdx]?.items[params.itemIdx];
+    pageTitle = item ? `${item.char} ${item.meaning} — Grade ${params.grade} Kanji — Learn Kanji` : 'Kanji Lesson — Learn Kanji';
+  }
+  else if (route === 'jlpt-lesson') {
+    const item = DATA.jlpt[params.level]?.sections[params.sectionIdx]?.items[params.itemIdx];
+    pageTitle = item ? `${item.char} ${item.meaning} — JLPT ${params.level} — Learn Kanji` : 'JLPT Lesson — Learn Kanji';
+  }
+  document.title = pageTitle;
+
+  // Update canonical link to the current canonical URL (handles legacy slug redirects automatically)
+  const canonicalEl = document.getElementById('canonical-link');
+  if (canonicalEl) canonicalEl.href = 'https://www.kanjivideos.com' + routeToPath(route, params);
+
+  if (route === 'home')              app.innerHTML = viewHome();
+  else if (route === 'hiragana')     app.innerHTML = viewTrack('hiragana');
+  else if (route === 'katakana')     app.innerHTML = viewTrack('katakana');
+  else if (route === 'kanji')        app.innerHTML = viewKanjiIndex(params.grade || 1);
+  else if (route === 'lesson')       app.innerHTML = viewLesson(params);
+  else if (route === 'kanji-lesson') app.innerHTML = viewKanjiLesson(params);
+  else if (route === 'jlpt')         app.innerHTML = viewJlptIndex(params.level || 'N5');
+  else if (route === 'jlpt-lesson')  app.innerHTML = viewKanjiLesson({...params, isJlpt:true});
+  else app.innerHTML = viewHome();
+
+  bindVideos();
+  setTimeout(() => {
+    // init quiz if present
+    const qa = document.getElementById('quiz-area');
+    if (qa && qa.dataset.qinit !== 'done') {
+      qa.dataset.qinit = 'done';
+      const chars = JSON.parse(qa.dataset.chars || '[]');
+      const type = qa.dataset.type;
+      if (type === 'kanji') initQuiz(buildKanjiQuiz(chars));
+      else initQuiz(buildQuiz(chars));
+    }
+    // mark-done button
+    const mdb = document.getElementById('mark-done-btn');
+    if (mdb) {
+      const lid = mdb.dataset.lid;
+      if (isDone(lid)) { mdb.textContent = '✓ Lesson complete'; mdb.classList.add('done'); mdb.disabled = true; }
+      mdb.addEventListener('click', () => {
+        markDone(lid);
+        mdb.textContent = '✓ Lesson complete';
+        mdb.classList.add('done');
+        mdb.disabled = true;
+        // update visible tiles
+        document.querySelectorAll(`[data-lid="${lid}"]`).forEach(t => t.classList.add('done'));
+      });
+    }
+    // mark done tiles from storage
+    const done = getDone();
+    document.querySelectorAll('[data-lid]').forEach(el => {
+      if (done.includes(el.dataset.lid)) el.classList.add('done');
+    });
+    // update progress bars
+    const pb = document.getElementById('track-progress-fill');
+    const pc = document.getElementById('track-progress-count');
+    if (pb && pb.dataset.lids) {
+      const ids = JSON.parse(pb.dataset.lids);
+      const c = ids.filter(id => done.includes(id)).length;
+      pb.style.width = `${(c/ids.length)*100}%`;
+      if (pc) pc.textContent = `${c} / ${ids.length}`;
+    }
+  }, 50);
+}
+
+/* ============================================================
+   VIEW: HOME
+   ============================================================ */
+function gradePillsHtml() {
+  const grades = [
+    {n:1,label:'G1',status:'live'},
+    {n:2,label:'G2',status:'live'},
+    {n:3,label:'G3',status:'partial'},
+    {n:4,label:'G4',status:'partial'},
+    {n:5,label:'G5',status:'coming-soon'},
+    {n:6,label:'G6',status:'coming-soon'},
+  ];
+  return grades.map(g => {
+    if (g.status === 'coming-soon') {
+      return `<span class="grade-pill cs">${g.label} <span style="font-size:9px">soon</span></span>`;
+    }
+    const cls = g.status === 'live' ? 'live' : 'partial';
+    return `<button class="grade-pill ${cls}" onclick="navigate('kanji',{grade:${g.n}})">${g.label}</button>`;
+  }).join('');
+}
+function jlptPillsHtml() {
+  const levels = [
+    {l:'N5',status:'live'},
+    {l:'N4',status:'partial'},
+    {l:'N3',status:'partial'},
+    {l:'N2',status:'coming-soon'},
+    {l:'N1',status:'coming-soon'},
+  ];
+  return levels.map(lv => {
+    if (lv.status === 'coming-soon') {
+      return `<span class="grade-pill cs">${lv.l} <span style="font-size:9px">soon</span></span>`;
+    }
+    const cls = lv.status === 'live' ? 'live' : 'partial';
+    return `<button class="grade-pill ${cls}" onclick="navigate('jlpt',{level:'${lv.l}'})">${lv.l}</button>`;
+  }).join('');
+}
+
+function viewHome() {
+  return `<div class="view">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <p class="hero-tag">FREE JAPANESE LESSONS</p>
+        <h1>Learn <span class="h1-accent">kanji</span>,<br>hiragana &amp;<br>katakana</h1>
+        <p class="hero-sub">Video lessons with stroke order, mnemonics, and quizzes. From complete beginner to JLPT N1 — totally free.</p>
+        <div class="hero-btns">
+          <button class="btn btn-accent" onclick="navigate('hiragana')">✏️ Start with Hiragana</button>
+          <button class="btn btn-ghost" onclick="navigate('kanji',{grade:1})">漢 Browse Kanji</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-deco">字</div>
+        <div class="hero-kana-row">
+          ${[['あ','a'],['い','i'],['う','u'],['え','e'],['お','o']].map(([c,r])=>`
+            <div class="preview-tile" onclick="navigate('lesson',{track:'hiragana',rowIdx:0})">
+              <span class="preview-tile-char">${c}</span><span class="preview-tile-rom">${r}</span>
+            </div>`).join('')}
+        </div>
+        <div class="hero-kana-row">
+          ${[['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o']].map(([c,r])=>`
+            <div class="preview-tile" onclick="navigate('lesson',{track:'katakana',rowIdx:0})">
+              <span class="preview-tile-char">${c}</span><span class="preview-tile-rom">${r}</span>
+            </div>`).join('')}
+        </div>
+        <div class="hero-kana-row">
+          ${[['一','ichi'],['二','ni'],['三','san'],['日','hi'],['山','yama']].map(([c,r])=>`
+            <div class="preview-tile" onclick="navigate('kanji',{grade:1})">
+              <span class="preview-tile-char">${c}</span><span class="preview-tile-rom">${r}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">46</div><div class="stat-lbl sans">Hiragana</div></div>
+      <div class="stat-item"><div class="stat-num">46</div><div class="stat-lbl sans">Katakana</div></div>
+      <div class="stat-item"><div class="stat-num">300+</div><div class="stat-lbl sans">Kanji lessons</div></div>
+      <div class="stat-item"><div class="stat-num">Free</div><div class="stat-lbl sans">Always</div></div>
+    </div>
+  </div>
+
+  <div class="tracks-section">
+    <div class="wrap">
+      <p class="section-eyebrow sans">CHOOSE YOUR TRACK</p>
+      <h2 class="section-title">Scripts &amp; kanji — two ways in</h2>
+      <p class="section-sub sans">Start with hiragana if you're new. Jump to a grade or JLPT level if you already know the basics.</p>
+
+      <!-- Kana row -->
+      <div class="tracks-grid" style="margin-bottom:24px">
+        <div class="track-card" onclick="navigate('hiragana')">
+          <div class="track-head hira">
+            <span class="track-head-char">あ</span>
+            <div class="track-head-count sans"><strong class="track-count-num">46</strong><span class="track-count-lbl">characters</span></div>
+          </div>
+          <div class="track-body">
+            <h3 class="track-name">Hiragana</h3>
+            <p class="track-desc sans">The foundation of Japanese writing. Master these 46 first.</p>
+            <span class="badge badge-free">All lessons live</span>
+          </div>
+        </div>
+        <div class="track-card" onclick="navigate('katakana')">
+          <div class="track-head kata">
+            <span class="track-head-char">ア</span>
+            <div class="track-head-count sans"><strong class="track-count-num">46</strong><span class="track-count-lbl">characters</span></div>
+          </div>
+          <div class="track-body">
+            <h3 class="track-name">Katakana</h3>
+            <p class="track-desc sans">For loanwords, foreign names, and emphasis.</p>
+            <span class="badge badge-free">All lessons live</span>
+          </div>
+        </div>
+        <div style="background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--rl);padding:20px 18px;display:flex;flex-direction:column;justify-content:center">
+          <p style="font-family:-apple-system,sans-serif;font-size:11px;color:var(--accent);letter-spacing:.09em;margin-bottom:6px">NEW VIDEOS WEEKLY</p>
+          <p style="font-size:15px;margin-bottom:12px;line-height:1.4">Subscribe to get notified when new grades &amp; JLPT levels drop.</p>
+          <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+             style="display:inline-flex;align-items:center;gap:6px;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:12px;border-radius:var(--r);padding:8px 14px;text-decoration:none;width:fit-content">
+            ▶ Subscribe on YouTube
+          </a>
+        </div>
+      </div>
+
+      <!-- Kanji dual-track -->
+      <div class="dual-tracks">
+        <div class="track-section-card">
+          <div class="track-section-head">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <h3 style="font-size:17px">Grade Track</h3>
+              <span style="font-family:-apple-system,sans-serif;font-size:11px;color:var(--ink-muted)">Elementary school order</span>
+            </div>
+            <p style="font-family:-apple-system,sans-serif;font-size:13px;color:var(--ink-mid)">Grades 1–6 · follows Japanese school curriculum</p>
+          </div>
+          <div class="track-section-body">
+            <div class="grade-pills">${gradePillsHtml()}</div>
+            <p style="font-family:-apple-system,sans-serif;font-size:11px;color:var(--ink-muted);margin-top:10px">
+              <span style="color:var(--green)">●</span> All live &nbsp;
+              <span style="color:var(--gold)">●</span> Partial &nbsp;
+              <span style="color:var(--paper-3)">●</span> Coming soon
+            </p>
+          </div>
+        </div>
+        <div class="track-section-card">
+          <div class="track-section-head">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <h3 style="font-size:17px">JLPT Track</h3>
+              <span style="font-family:-apple-system,sans-serif;font-size:11px;color:var(--ink-muted)">Test-prep order</span>
+            </div>
+            <p style="font-family:-apple-system,sans-serif;font-size:13px;color:var(--ink-mid)">N5 → N1 · matched to JLPT levels</p>
+          </div>
+          <div class="track-section-body">
+            <div class="grade-pills">${jlptPillsHtml()}</div>
+            <p style="font-family:-apple-system,sans-serif;font-size:11px;color:var(--ink-muted);margin-top:10px">
+              <span style="color:var(--green)">●</span> All live &nbsp;
+              <span style="color:var(--gold)">●</span> Partial &nbsp;
+              <span style="color:var(--paper-3)">●</span> Coming soon
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps-section">
+    <div class="wrap">
+      <p class="section-eyebrow sans">HOW IT WORKS</p>
+      <h2 class="section-title">Watch, remember, practice</h2>
+      <div class="steps-grid">
+        <div class="step"><p class="step-n sans">01</p><span class="step-icon">▶</span><h3>Watch the video</h3><p class="sans">Short, focused lessons showing stroke order and pronunciation.</p></div>
+        <div class="step"><p class="step-n sans">02</p><span class="step-icon">💡</span><h3>Use the mnemonic</h3><p class="sans">Every character has a visual memory trick. Weird ones stick best.</p></div>
+        <div class="step"><p class="step-n sans">03</p><span class="step-icon">✏️</span><h3>Take the quiz</h3><p class="sans">Test yourself with the built-in quiz after every lesson.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-chars">あアー漢</div>
+    <h2>Ready to start?</h2>
+    <p class="sans">No account needed. Pick a track and begin in seconds.</p>
+    <div class="cta-btns">
+      <button class="btn btn-accent" onclick="navigate('hiragana')">Start with Hiragana</button>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank" class="btn btn-ghost" style="color:#ccc;border-color:rgba(255,255,255,.2)">YouTube Channel</a>
+    </div>
+  </div>
+</div>`;
+}
+
+/* ============================================================
+   VIEW: TRACK INDEX (hiragana / katakana)
+   ============================================================ */
+function viewTrack(track) {
+  const rows = DATA[track];
+  const label = track === 'hiragana' ? 'Hiragana · ひらがな' : 'Katakana · カタカナ';
+  const firstChar = rows[0].chars[0].char;
+  const bgCol = track === 'hiragana' ? '#1a2d1a' : '#1a1a2d';
+  const allIds = rows.map((_,i) => `${track}-${i}`);
+
+  return `<div class="view">
+  <div class="track-hero">
+    <div class="track-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">${label.toUpperCase()}</p>
+        <h1>Learn ${track.charAt(0).toUpperCase()+track.slice(1)}</h1>
+        <p class="track-hero-sub sans">46 characters · video lessons · mnemonics · quizzes</p>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="track-bg-char">${firstChar}</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="track-progress-row">
+      <span id="track-progress-count" class="sans">0 / ${rows.length} rows complete</span>
+      <div class="bar progress-bar"><div class="progress-fill" id="track-progress-fill" style="width:0%" data-lids='${JSON.stringify(allIds)}'></div></div>
+    </div>
+
+    <a href="https://learnkanji.gumroad.com/l/${track === 'hiragana' ? 'hiragana_practice' : 'katakana_practice'}" target="_blank" class="practice-nudge">
+      <div class="practice-nudge-icon">✏️</div>
+      <div class="practice-nudge-body">
+        <div class="practice-nudge-title">Want to practice offline?</div>
+        <div class="practice-nudge-sub sans">Print-ready ${track} practice sheets · Letter & A4</div>
+      </div>
+      <div class="practice-nudge-cta sans">Get the pack →</div>
+    </a>
+
+    ${rows.map((row, rowIdx) => `
+      <div class="row-divider sans">ROW ${rowIdx+1} — ${row.row.toUpperCase()}</div>
+      <div class="tile-grid" style="margin-bottom:8px">
+        ${row.chars.map(c => `
+          <div class="tile" data-lid="${track}-${rowIdx}"
+               onclick="navigate('lesson',{track:'${track}',rowIdx:${rowIdx}})">
+            <span class="tile-char">${c.char}</span>
+            <span class="tile-rom sans">${c.rom}</span>
+          </div>`).join('')}
+      </div>`).join('')}
+
+    <div style="margin:36px 0 24px;padding:16px;background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--rl);font-family:-apple-system,sans-serif;font-size:13px;color:var(--ink-mid)">
+      <strong style="color:var(--ink)">💡 Tip:</strong> Click any character to open its lesson. Completed rows turn green and your progress saves automatically.
+    </div>
+  </div>
+</div>`;
+}
+
+/* ============================================================
+   VIEW: LESSON (hiragana or katakana row)
+   ============================================================ */
+function viewLesson({ track, rowIdx }) {
+  const rows = DATA[track];
+  const row = rows[rowIdx];
+  const lid = `${track}-${rowIdx}`;
+  const prevRow = rowIdx > 0 ? rows[rowIdx-1] : null;
+  const nextRow = rowIdx < rows.length-1 ? rows[rowIdx+1] : null;
+  const trackLabel = track.charAt(0).toUpperCase()+track.slice(1);
+
+  return `<div class="view">
+  <div class="wrap">
+    <div class="breadcrumb">
+      <button onclick="navigate('home')">Home</button> <span>›</span>
+      <button onclick="navigate('${track}')">${trackLabel}</button> <span>›</span>
+      <span>${row.label}</span>
+    </div>
+  </div>
+
+  <div style="background:var(--charcoal-2);border-bottom:1px solid var(--charcoal-3)">
+    <div class="wrap" style="padding-top:32px;padding-bottom:28px">
+      <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">${trackLabel.toUpperCase()} · ROW ${rowIdx+1}</p>
+      <h1 style="color:#fff;margin-bottom:8px">${row.label}</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+        ${row.chars.map(c=>`<span style="font-size:28px;color:rgba(255,255,255,.8)">${c.char}</span>`).join('')}
+      </div>
+      <span class="badge badge-free">Free</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="lesson-grid">
+      <main>
+        <!-- VIDEO -->
+        <h2 style="margin:28px 0 14px;font-size:18px">Lesson video</h2>
+        <div class="video-wrap">
+          ${(KANA_VIDEOS[track] && KANA_VIDEOS[track][rowIdx])
+            ? `<iframe src="https://www.youtube.com/embed/${KANA_VIDEOS[track][rowIdx]}?rel=0" allow="encrypted-media" allowfullscreen></iframe>`
+            : `<div class="video-placeholder" data-vid="">
+                 <span class="video-bg-char">${row.chars[0].char}</span>
+                 <div class="play-btn">▶</div>
+                 <span class="video-caption sans">${trackLabel}: ${row.label}</span>
+               </div>`}
+        </div>
+
+        <!-- STROKE ORDER -->
+        <h2 style="margin-bottom:12px;font-size:18px">Stroke order</h2>
+        <p class="sans" style="font-size:14px;color:var(--ink-mid);margin-bottom:16px">Hover each character to highlight. Writing the correct stroke order builds muscle memory.</p>
+        <div class="stroke-row">
+          ${row.chars.map(c=>`
+            <div class="stroke-item">
+              <div class="stroke-char">${c.char}</div>
+              <div class="stroke-label sans">${c.strokes} stroke${c.strokes!==1?'s':''}</div>
+            </div>`).join('')}
+        </div>
+
+        <!-- MNEMONICS -->
+        <h2 style="margin-bottom:8px;font-size:18px">Memory tricks</h2>
+        <p class="sans" style="font-size:14px;color:var(--ink-mid);margin-bottom:16px">Weird associations stick better than sensible ones.</p>
+        ${row.chars.map(c=>`
+          <div class="mnemonic">
+            <div class="mnemonic-char">${c.char}</div>
+            <div>
+              <div class="mnemonic-rom sans">${c.rom} · ${c.char}</div>
+              <div class="mnemonic-text">${c.mnemonic}</div>
+            </div>
+          </div>`).join('')}
+
+        <!-- QUIZ -->
+        <div class="quiz-wrap">
+          <p class="quiz-label sans">QUICK QUIZ — identify the romanization</p>
+          <div id="quiz-area" data-chars='${JSON.stringify(row.chars.map(c=>({char:c.char,rom:c.rom})))}' data-type="kana"></div>
+        </div>
+
+        <!-- PREV / NEXT -->
+        <div class="lesson-nav">
+          ${prevRow ? `<button class="lesson-nav-btn" onclick="navigate('lesson',{track:'${track}',rowIdx:${rowIdx-1}})">
+            <div class="lnb-char">${prevRow.chars[0].char}</div>
+            <div><div class="lnb-label sans">← Previous</div><div class="lnb-title sans">${prevRow.label}</div></div>
+          </button>` : `<div></div>`}
+          ${nextRow ? `<button class="lesson-nav-btn next" onclick="navigate('lesson',{track:'${track}',rowIdx:${rowIdx+1}})">
+            <div><div class="lnb-label sans">Next →</div><div class="lnb-title sans">${nextRow.label}</div></div>
+            <div class="lnb-char">${nextRow.chars[0].char}</div>
+          </button>` : `<div></div>`}
+        </div>
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <button class="mark-done-btn" id="mark-done-btn" data-lid="${lid}">Mark lesson complete</button>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-head sans">IN THIS LESSON</div>
+          <div class="sidebar-card-body">
+            <div style="display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:13px;margin-bottom:8px">
+              <span style="color:var(--ink-mid)">Characters</span><strong>${row.chars.length}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:13px;margin-bottom:8px">
+              <span style="color:var(--ink-mid)">Quiz questions</span><strong>~10</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:13px">
+              <span style="color:var(--ink-mid)">Row</span><strong>${rowIdx+1} of ${rows.length}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-head sans">PRACTICE SHEET</div>
+          <div class="sidebar-card-body">
+            <a class="dl-row" href="https://learnkanji.gumroad.com/l/${track === 'hiragana' ? 'hiragana_practice' : 'katakana_practice'}" target="_blank" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+              <span>↓</span> US Letter (8.5 × 11)
+            </a>
+            <a class="dl-row" href="https://learnkanji.gumroad.com/l/${track === 'hiragana' ? 'hiragana_practice' : 'katakana_practice'}" target="_blank" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+              <span>↓</span> A4
+            </a>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-head sans">ALL ${trackLabel.toUpperCase()} ROWS</div>
+          <div class="sidebar-card-body">
+            ${rows.map((r,i) => `
+              <button class="jump-item ${i===rowIdx?'current':''}" data-lid="${track}-${i}" onclick="navigate('lesson',{track:'${track}',rowIdx:${i}})">
+                <span class="jump-char">${r.chars[0].char}</span>
+                <div><div class="jump-sub sans">ROW ${i+1}</div><div>${r.label}</div></div>
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <div style="background:var(--charcoal-2);border-radius:var(--rl);padding:16px;text-align:center">
+          <p style="font-size:24px;opacity:.15;margin-bottom:6px">▶</p>
+          <p class="sans" style="font-size:12px;color:#bbb;margin-bottom:12px;line-height:1.5">Watch lessons on YouTube and subscribe for new videos.</p>
+          <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+             style="display:block;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:12px;border-radius:var(--r);padding:7px;text-decoration:none">▶ Subscribe</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>`;
+}
+
+/* ============================================================
+   VIEW: KANJI INDEX (grade-aware)
+   ============================================================ */
+function gradeNav(active) {
+  const grades = [
+    {n:1,status:'live'},{n:2,status:'live'},
+    {n:3,status:'partial'},{n:4,status:'partial'},
+    {n:5,status:'coming-soon'},{n:6,status:'coming-soon'},
+  ];
+  return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 28px">
+    ${grades.map(g=>{
+      const isActive = g.n===active;
+      const base = `font-family:-apple-system,sans-serif;font-size:12px;padding:5px 14px;border-radius:20px;transition:all .15s;`;
+      if (g.status==='coming-soon') {
+        return `<span style="${base}border:1.5px dashed var(--paper-3);color:var(--ink-muted);opacity:.55">Grade ${g.n}</span>`;
+      }
+      return `<button onclick="navigate('kanji',{grade:${g.n}})"
+        style="${base}border:1.5px solid ${isActive?'var(--accent)':'var(--paper-3)'};
+               background:${isActive?'var(--accent)':'transparent'};
+               color:${isActive?'#fff':'var(--ink-mid)'};cursor:pointer">
+        Grade ${g.n}
+      </button>`;
+    }).join('')}
+  </div>`;
+}
+
+function viewKanjiIndex(grade) {
+  const gradeData = DATA.grade[grade];
+  if (!gradeData) return viewHome();
+
+  // Coming-soon grades — no sections yet
+  if (gradeData.status === 'coming-soon') {
+    return `<div class="view">
+  <div class="track-hero">
+    <div class="track-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">GRADE ${grade} · ${gradeData.jp}</p>
+        <h1 style="color:#fff">${gradeData.label} Kanji</h1>
+        <p class="track-hero-sub sans">${gradeData.desc}</p>
+        <span style="font-family:-apple-system,sans-serif;font-size:11px;background:#3a2a1a;color:#c8a060;border-radius:20px;padding:3px 12px">Recording in progress</span>
+      </div>
+      <div class="track-bg-char">${gradeData.heroChar}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    ${gradeNav(grade)}
+    <div class="coming-soon-banner">
+      <div style="font-size:48px;margin-bottom:14px">🎬</div>
+      <h3>${gradeData.label} is being recorded</h3>
+      <p>${gradeData.desc}<br>Subscribe on YouTube to be notified when lessons go live.</p>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:13px;border-radius:var(--r);padding:10px 18px;text-decoration:none">
+        ▶ Subscribe on YouTube
+      </a>
+    </div>
+  </div>
+</div>`;
+  }
+
+  const sections = gradeData.sections;
+  const allIds = sections.flatMap((sec,si) => sec.items.map((_,ii) => `k${grade}-${si}-${ii}`));
+
+  return `<div class="view">
+  <div class="track-hero">
+    <div class="track-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">GRADE ${grade} · ${gradeData.jp}</p>
+        <h1 style="color:#fff">${gradeData.label} Kanji</h1>
+        <p class="track-hero-sub sans">${gradeData.desc}</p>
+        ${gradeData.status==='partial'
+          ? `<span style="font-family:-apple-system,sans-serif;font-size:11px;background:#2a2010;color:#c8a060;border-radius:20px;padding:3px 12px">More lessons being recorded</span>`
+          : `<span class="badge badge-free">All lessons live</span>`}
+      </div>
+      <div class="track-bg-char">${gradeData.heroChar}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    ${gradeNav(grade)}
+    <div class="track-progress-row">
+      <span id="track-progress-count" class="sans">0 / ${allIds.length} kanji complete</span>
+      <div class="bar progress-bar"><div class="progress-fill" id="track-progress-fill" style="width:0%" data-lids='${JSON.stringify(allIds)}'></div></div>
+    </div>
+    ${sections.map((sec,si) => `
+      <div class="row-divider sans">${sec.section.toUpperCase()}</div>
+      <div class="kanji-grid" style="margin-bottom:8px">
+        ${sec.items.map((k,ii) => {
+          const hasVideo = !!k.videoId;
+          const cls = hasVideo ? '' : 'recording';
+          return `<div class="kanji-tile ${cls}" data-lid="k${grade}-${si}-${ii}"
+               ${hasVideo ? `onclick="navigate('kanji-lesson',{grade:${grade},sectionIdx:${si},itemIdx:${ii}})"` : ''}>
+            <span class="kanji-char">${k.char}</span>
+            <span class="kanji-meaning sans">${k.meaning}</span>
+            ${hasVideo
+              ? `<span class="kanji-read sans">${k.kun ? k.kun.replace('·','') : k.rom.split('/')[0]}</span>`
+              : `<span class="lock-badge">soon</span>`}
+          </div>`;
+        }).join('')}
+      </div>`).join('')}
+    ${gradeData.status==='partial' ? `
+    <div class="subscribe-cta">
+      <p>More ${gradeData.label} lessons are being recorded — subscribe to catch them as they drop.</p>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:12px;border-radius:var(--r);padding:7px 14px;text-decoration:none">
+        ▶ Subscribe on YouTube
+      </a>
+    </div>` : ''}
+    <div style="margin:20px 0 24px;padding:16px;background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--rl);font-family:-apple-system,sans-serif;font-size:13px;color:var(--ink-mid)">
+      <strong style="color:var(--ink)">💡 Tip:</strong> Click any kanji to open its lesson. Completed kanji turn green and are saved to your browser. Grayed tiles are being recorded.
+    </div>
+  </div>
+</div>`;
+}
+
+/* ============================================================
+   VIEW: KANJI LESSON (grade or JLPT)
+   ============================================================ */
+function viewKanjiLesson({ grade, sectionIdx, itemIdx, isJlpt, level }) {
+  const dataSource = isJlpt ? DATA.jlpt[level] : DATA.grade[grade];
+  if (!dataSource) return viewHome();
+  const sections = dataSource.sections;
+  if (!sections || !sections[sectionIdx]) return viewHome();
+  const sec = sections[sectionIdx];
+  const k = sec.items[itemIdx];
+  const lid = isJlpt ? `jlpt-${level}-${sectionIdx}-${itemIdx}` : `k${grade}-${sectionIdx}-${itemIdx}`;
+  const backRoute = isJlpt ? `navigate('jlpt',{level:'${level}'})` : `navigate('kanji',{grade:${grade}})`;
+  const backLabel = isJlpt ? `JLPT ${level}` : `Grade ${grade} Kanji`;
+  const heroLabel = isJlpt ? `JLPT ${level}` : `GRADE ${grade}`;
+
+  if (!k.videoId) {
+    return `<div class="view">
+  <div class="kanji-hero">
+    <div class="kanji-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">${heroLabel} · ${sec.section.toUpperCase()}</p>
+        <h1>${k.char} — ${k.meaning}</h1>
+        <p class="kanji-hero-sub sans">This lesson is being recorded.</p>
+      </div>
+      <div class="kanji-big">${k.char}</div>
+    </div>
+  </div>
+  <div class="wrap" style="padding:40px 0">
+    <div class="breadcrumb">
+      <button onclick="navigate('home')">Home</button> <span>›</span>
+      <button onclick="${backRoute}">${backLabel}</button>
+      <span>›</span><span>${k.char} (${k.meaning})</span>
+    </div>
+    <div class="coming-soon-banner">
+      <div style="font-size:52px;margin-bottom:14px">${k.char}</div>
+      <h3>This lesson is being recorded</h3>
+      <p>The video for <strong>${k.char}</strong> (${k.meaning}) hasn't been published yet.<br>
+         Subscribe on YouTube to be notified when it drops.</p>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:13px;border-radius:var(--r);padding:10px 18px;text-decoration:none;margin-bottom:12px">
+        ▶ Subscribe on YouTube
+      </a><br>
+      <button onclick="${backRoute}"
+        style="font-family:-apple-system,sans-serif;font-size:12px;color:var(--ink-muted);background:none;border:none;cursor:pointer;margin-top:8px">
+        ← Back to ${backLabel}
+      </button>
+    </div>
+  </div>
+</div>`;
+  }
+
+  let prevK=null, nextK=null, prevSi, prevIi, nextSi, nextIi;
+  if (itemIdx > 0) {
+    prevSi=sectionIdx; prevIi=itemIdx-1; prevK=sec.items[prevIi];
+  } else if (sectionIdx > 0) {
+    prevSi=sectionIdx-1; prevIi=sections[prevSi].items.length-1;
+    prevK=sections[prevSi].items[prevIi];
+  }
+  if (itemIdx < sec.items.length-1) {
+    nextSi=sectionIdx; nextIi=itemIdx+1; nextK=sec.items[nextIi];
+  } else if (sectionIdx < sections.length-1) {
+    nextSi=sectionIdx+1; nextIi=0; nextK=sections[nextSi].items[0];
+  }
+  while (nextK && !nextK.videoId) {
+    nextIi++;
+    if (nextIi < sections[nextSi].items.length) nextK=sections[nextSi].items[nextIi];
+    else if (nextSi+1 < sections.length) { nextSi++; nextIi=0; nextK=sections[nextSi].items[0]; }
+    else { nextK=null; break; }
+  }
+  while (prevK && !prevK.videoId) {
+    prevIi--;
+    if (prevIi >= 0) prevK=sections[prevSi].items[prevIi];
+    else if (prevSi > 0) { prevSi--; prevIi=sections[prevSi].items.length-1; prevK=sections[prevSi].items[prevIi]; }
+    else { prevK=null; break; }
+  }
+
+  const makeRoute = (si, ii) => isJlpt
+    ? `navigate('jlpt-lesson',{level:'${level}',sectionIdx:${si},itemIdx:${ii},isJlpt:true})`
+    : `navigate('kanji-lesson',{grade:${grade},sectionIdx:${si},itemIdx:${ii}})`;
+
+  return `<div class="view">
+  <div class="kanji-hero">
+    <div class="kanji-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">${heroLabel} · ${sec.section.toUpperCase()}</p>
+        <h1>${k.char} — ${k.meaning}</h1>
+        <div class="reading-chips">
+          <div class="chip chip-on"><span class="chip-label">on</span>${k.rom}</div>
+          ${k.kun ? `<div class="chip chip-kun"><span class="chip-label">kun</span>${k.kun}</div>` : ''}
+          <span class="badge badge-n5" style="align-self:center">${k.jlpt}</span>
+        </div>
+        <p class="kanji-hero-sub sans">${k.mnemonic}</p>
+      </div>
+      <div class="kanji-big">${k.char}</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="breadcrumb">
+      <button onclick="navigate('home')">Home</button> <span>›</span>
+      <button onclick="${backRoute}">${backLabel}</button>
+      <span>›</span><span>${k.char} (${k.meaning})</span>
+    </div>
+    <div class="lesson-grid">
+      <main>
+        <div class="info-grid">
+          <div class="info-cell"><div class="info-label sans">KANJI</div><div class="info-value lg">${k.char}</div></div>
+          <div class="info-cell"><div class="info-label sans">STROKES</div><div class="info-value lg">${k.strokes}</div></div>
+          <div class="info-cell"><div class="info-label sans">ON READING</div><div class="info-value sans" style="font-size:14px">${k.rom}</div></div>
+          <div class="info-cell"><div class="info-label sans">KUN READING</div><div class="info-value sans" style="font-size:14px">${k.kun||'—'}</div></div>
+        </div>
+        <h2 style="margin-bottom:12px;font-size:18px">Lesson video</h2>
+        <div class="video-wrap" style="margin-bottom:28px">
+          <iframe src="https://www.youtube.com/embed/${k.videoId}?rel=0" allow="encrypted-media" allowfullscreen></iframe>
+        </div>
+        <h2 style="margin-bottom:12px;font-size:18px">Stroke order</h2>
+        <p class="sans" style="font-size:14px;color:var(--ink-mid);margin-bottom:16px">
+          ${k.char} has ${k.strokes} stroke${k.strokes!==1?'s':''}. Correct stroke order shapes how your handwriting looks and how quickly you recognize characters.
+        </p>
+        <div class="stroke-row">
+          <div class="stroke-item">
+            <div class="stroke-char" style="width:88px;height:88px;font-size:62px">${k.char}</div>
+            <div class="stroke-label sans">${k.strokes} stroke${k.strokes!==1?'s':''}</div>
+          </div>
+        </div>
+        <h2 style="margin-bottom:10px;font-size:18px">Memory trick</h2>
+        <div class="mnemonic" style="margin-bottom:28px">
+          <div class="mnemonic-char">${k.char}</div>
+          <div>
+            <div class="mnemonic-rom sans">${k.rom} · ${k.meaning}</div>
+            <div class="mnemonic-text">${k.mnemonic}</div>
+          </div>
+        </div>
+        <h2 style="margin-bottom:10px;font-size:18px">Example words</h2>
+        <p class="sans" style="font-size:14px;color:var(--ink-mid);margin-bottom:14px">Learning kanji inside real words is the fastest path to remembering both reading and meaning.</p>
+        <table class="examples-table" style="margin-bottom:28px">
+          ${k.examples.map(e=>`
+            <tr>
+              <td class="ex-word">${e.word}</td>
+              <td><div class="ex-read sans">${e.read}</div><div class="ex-meaning sans">${e.meaning}</div></td>
+            </tr>`).join('')}
+        </table>
+        <div class="quiz-wrap">
+          <p class="quiz-label sans">QUICK QUIZ — identify meanings in this section</p>
+          <div id="quiz-area"
+            data-chars='${JSON.stringify(sec.items.filter(x=>x.videoId).map(x=>({char:x.char,rom:x.meaning})))}'
+            data-type="kanji"></div>
+        </div>
+        <div class="lesson-nav">
+          ${prevK ? `<button class="lesson-nav-btn" onclick="${makeRoute(prevSi,prevIi)}">
+            <div class="lnb-char">${prevK.char}</div>
+            <div><div class="lnb-label sans">← Previous</div><div class="lnb-title sans">${prevK.meaning}</div></div>
+          </button>` : `<div></div>`}
+          ${nextK ? `<button class="lesson-nav-btn next" onclick="${makeRoute(nextSi,nextIi)}">
+            <div><div class="lnb-label sans">Next →</div><div class="lnb-title sans">${nextK.meaning}</div></div>
+            <div class="lnb-char">${nextK.char}</div>
+          </button>` : `<div></div>`}
+        </div>
+      </main>
+      <aside class="sidebar">
+        <button class="mark-done-btn" id="mark-done-btn" data-lid="${lid}">Mark lesson complete</button>
+        <div class="sidebar-card">
+          <div class="sidebar-card-head sans">AT A GLANCE</div>
+          <div class="sidebar-card-body">
+            ${[['JLPT',k.jlpt],[isJlpt?'Level':'Grade',isJlpt?level:grade],['Strokes',k.strokes]].map(([l,v])=>`
+              <div style="display:flex;justify-content:space-between;font-family:-apple-system,sans-serif;font-size:13px;margin-bottom:8px">
+                <span style="color:var(--ink-mid)">${l}</span><strong>${v}</strong>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-head sans">PRACTICE SHEET</div>
+          <div class="sidebar-card-body">
+            <button class="dl-row"><span>↓</span> US Letter (8.5 × 11)</button>
+            <button class="dl-row"><span>↓</span> A4</button>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-head sans">${sec.section.toUpperCase()}</div>
+          <div class="sidebar-card-body">
+            ${sec.items.map((item,ii)=>`
+              <button class="jump-item ${ii===itemIdx?'current':''}"
+                data-lid="${isJlpt?`jlpt-${level}-${sectionIdx}-${ii}`:`k${grade}-${sectionIdx}-${ii}`}"
+                onclick="${item.videoId ? makeRoute(sectionIdx,ii) : ''}"
+                style="${!item.videoId?'opacity:.45;cursor:default;':''}"
+                ${!item.videoId?'disabled':''}>
+                <span class="jump-char">${item.char}</span>
+                <div>
+                  <div class="jump-sub sans">${item.rom}</div>
+                  <div>${item.meaning}${!item.videoId?' <span style="font-size:9px;color:var(--ink-muted)">(soon)</span>':''}</div>
+                </div>
+              </button>`).join('')}
+            <button onclick="${backRoute}"
+              style="font-family:-apple-system,sans-serif;font-size:11px;color:var(--ink-muted);background:none;border:none;cursor:pointer;display:block;width:100%;text-align:center;margin-top:8px">
+              All ${backLabel} →
+            </button>
+          </div>
+        </div>
+        <div style="background:var(--charcoal-2);border-radius:var(--rl);padding:16px;text-align:center">
+          <p style="font-size:24px;opacity:.15;margin-bottom:6px">▶</p>
+          <p class="sans" style="font-size:12px;color:#bbb;margin-bottom:12px;line-height:1.5">Watch all lessons on YouTube.</p>
+          <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+             style="display:block;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:12px;border-radius:var(--r);padding:7px;text-decoration:none">▶ Subscribe</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>`;
+}
+
+/* ============================================================
+   VIEW: JLPT INDEX
+   ============================================================ */
+function jlptNav(active) {
+  const levels = [
+    {l:'N5',status:'live'},{l:'N4',status:'partial'},{l:'N3',status:'partial'},
+    {l:'N2',status:'coming-soon'},{l:'N1',status:'coming-soon'},
+  ];
+  return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 28px">
+    ${levels.map(lv=>{
+      const isActive = lv.l===active;
+      const base = `font-family:-apple-system,sans-serif;font-size:12px;padding:5px 14px;border-radius:20px;transition:all .15s;`;
+      if (lv.status==='coming-soon') {
+        return `<span style="${base}border:1.5px dashed var(--paper-3);color:var(--ink-muted);opacity:.55">${lv.l}</span>`;
+      }
+      return `<button onclick="navigate('jlpt',{level:'${lv.l}'})"
+        style="${base}border:1.5px solid ${isActive?'var(--accent)':'var(--paper-3)'};
+               background:${isActive?'var(--accent)':'transparent'};
+               color:${isActive?'#fff':'var(--ink-mid)'};cursor:pointer">
+        ${lv.l}
+      </button>`;
+    }).join('')}
+  </div>`;
+}
+
+function viewJlptIndex(level) {
+  const levelData = DATA.jlpt[level];
+  if (!levelData) return viewHome();
+
+  if (levelData.status === 'coming-soon') {
+    return `<div class="view">
+  <div class="track-hero">
+    <div class="track-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">JLPT · ${levelData.jp}</p>
+        <h1 style="color:#fff">${levelData.label}</h1>
+        <p class="track-hero-sub sans">${levelData.desc}</p>
+        <span style="font-family:-apple-system,sans-serif;font-size:11px;background:#3a2a1a;color:#c8a060;border-radius:20px;padding:3px 12px">Recording in progress</span>
+      </div>
+      <div class="track-bg-char">${levelData.heroChar}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    ${jlptNav(level)}
+    <div class="coming-soon-banner">
+      <div style="font-size:48px;margin-bottom:14px">🎬</div>
+      <h3>${levelData.label} is being recorded</h3>
+      <p>${levelData.desc}<br>Subscribe on YouTube to be notified when lessons go live.</p>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:13px;border-radius:var(--r);padding:10px 18px;text-decoration:none">
+        ▶ Subscribe on YouTube
+      </a>
+    </div>
+  </div>
+</div>`;
+  }
+
+  const sections = levelData.sections;
+  const allIds = sections.flatMap((sec,si) => sec.items.filter(k=>k.videoId).map((_,ii) => `jlpt-${level}-${si}-${ii}`));
+
+  return `<div class="view">
+  <div class="track-hero">
+    <div class="track-hero-inner">
+      <div>
+        <p style="font-family:-apple-system,sans-serif;font-size:10px;letter-spacing:.12em;color:var(--accent);margin-bottom:8px">JLPT · ${levelData.jp}</p>
+        <h1 style="color:#fff">${levelData.label}</h1>
+        <p class="track-hero-sub sans">${levelData.desc}</p>
+        ${levelData.status==='partial'
+          ? `<span style="font-family:-apple-system,sans-serif;font-size:11px;background:#2a2010;color:#c8a060;border-radius:20px;padding:3px 12px">More lessons being recorded</span>`
+          : `<span class="badge badge-free">All lessons live</span>`}
+      </div>
+      <div class="track-bg-char">${levelData.heroChar}</div>
+    </div>
+  </div>
+  <div class="wrap">
+    ${jlptNav(level)}
+    <div class="track-progress-row">
+      <span id="track-progress-count" class="sans">0 / ${allIds.length} kanji complete</span>
+      <div class="bar progress-bar"><div class="progress-fill" id="track-progress-fill" style="width:0%" data-lids='${JSON.stringify(allIds)}'></div></div>
+    </div>
+    ${sections.map((sec,si) => `
+      <div class="row-divider sans">${sec.section.toUpperCase()}</div>
+      <div class="kanji-grid" style="margin-bottom:8px">
+        ${sec.items.map((k,ii) => {
+          const hasVideo = !!k.videoId;
+          return `<div class="kanji-tile ${hasVideo?'':'recording'}" data-lid="jlpt-${level}-${si}-${ii}"
+               ${hasVideo ? `onclick="navigate('jlpt-lesson',{level:'${level}',sectionIdx:${si},itemIdx:${ii},isJlpt:true})"` : ''}>
+            <span class="kanji-char">${k.char}</span>
+            <span class="kanji-meaning sans">${k.meaning}</span>
+            ${hasVideo
+              ? `<span class="kanji-read sans">${k.kun ? k.kun.replace('·','') : k.rom.split('/')[0]}</span>`
+              : `<span class="lock-badge">soon</span>`}
+          </div>`;
+        }).join('')}
+      </div>`).join('')}
+    ${levelData.status==='partial' ? `
+    <div class="subscribe-cta">
+      <p>More ${levelData.label} lessons are being recorded — subscribe to catch them as they drop.</p>
+      <a href="https://www.youtube.com/channel/UC51gxSowZE5MkdW2LSDBDAw?sub_confirmation=1" target="_blank"
+         style="display:inline-flex;align-items:center;gap:6px;background:#c00;color:#fff;font-family:-apple-system,sans-serif;font-size:12px;border-radius:var(--r);padding:7px 14px;text-decoration:none">
+        ▶ Subscribe on YouTube
+      </a>
+    </div>` : ''}
+    <div style="margin:20px 0 24px;padding:16px;background:var(--paper-2);border:1px solid var(--paper-3);border-radius:var(--rl);font-family:-apple-system,sans-serif;font-size:13px;color:var(--ink-mid)">
+      <strong style="color:var(--ink)">💡 Tip:</strong> Click any kanji to open its lesson. Completed kanji turn green and are saved to your browser. Grayed tiles are being recorded.
+    </div>
+  </div>
+</div>`;
+}
+
+
+/* ============================================================
+   ERROR HANDLING
+   ============================================================ */
+window.addEventListener('error', (ev) => {
+  console.error('[uncaught]', ev.error || ev.message, 'at', ev.filename, ev.lineno);
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(function boot() {
+  const { route, params } = pathToRoute(location.pathname);
+  // If we arrived via a legacy URL, replace it before booting so the canonical URL shows immediately
+  if (params._redirect) {
+    const canonical = routeToPath(route, params);
+    if (canonical !== location.pathname) history.replaceState({ route, params }, '', canonical);
+  }
+  navigate(route, params, { skipPush: true, skipScroll: true });
+})();
 </script>
-<script src="https://use.typekit.net/mms8kwf.js"></script>
-<script>try{Typekit.load({ async: true });}catch(e){}</script>
 </body>
 </html>
